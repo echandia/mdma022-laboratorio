@@ -8,16 +8,16 @@ Una vez subido a `main`, comparte este enlace al inicio de la sesión:
 *(Si quieres abrir una sala distinta a `CLASE8`, agrega `?sala=OTROCODIGO` al final del enlace).*
 
 ## 2. Qué incluye la plataforma
-- **Cinco actividades interactivas en el contexto único de la fábrica de galletas** (pesos de paquetes de la máquina normal μ=200 g, segunda máquina μ=197 g y tiempos entre detenciones breves de la máquina de envasado con fuerte asimetría), integrando el análisis de **condiciones de validez del modelo normal** (aleatoriedad, independencia y normalidad de x̄ según asimetría y tamaño de muestra `n`):
-  1. **Modelo normal:** histograma de densidad vs. frecuencia, ancho 2 g vs. 4 g, curva normal e intervalo libre «Entre a y b».
+- **Cinco actividades interactivas en un contexto escolar real (SIMCE de Matemática e inasistencia semestral)** (puntajes SIMCE de referencia μ = 260 pts y σ = 48 pts, establecimiento con descenso real μ = 224 pts, y días de inasistencia semestral de los mismos 100 estudiantes con fuerte asimetría a la derecha), integrando el análisis de **condiciones de validez del modelo normal** (aleatoriedad, independencia y normalidad de x̄ según asimetría y tamaño de muestra `n`):
+  1. **Modelo normal:** histograma de densidad vs. frecuencia, ancho 24 vs. 48 pts (y 2 vs. 4 días), curva normal e intervalo libre «Entre a y b».
   2. **Promedio muestral:** muestreo del grupo + simulador de dos paneles alineados (población + distribución muestral de x̄ con indicador de asimetría y control deslizante `n = 1..50`).
-  3. **Intervalos de confianza:** diagnóstico V/F Inicio vs. Final (Hoekstra et al.), 3 intervalos del grupo + «El baile de los intervalos» con historial de cobertura y simetría de fallas (normal vs. asimétrica y efecto de `n`).
-  4. **Pruebas de hipótesis y errores:** máquina secreta equilibrada por grupo (Ronda 1 `n=16` y Ronda 2 `n=9`), laboratorio visual `α`/`β`/potencia y simulador de 2000 pruebas normales para ver cómo la asimetría con `n` pequeño distorsiona `α = 5 %` y cómo `n = 40` lo recupera.
+  3. **Intervalos de confianza:** diagnóstico V/F Inicio vs. Final (Hoekstra et al.), 3 intervalos del grupo + «El baile de los intervalos» con historial de cobertura y simetría de fallas (SIMCE normal vs. inasistencia asimétrica y efecto de `n`).
+  4. **Pruebas de hipótesis y errores:** establecimiento secreto equilibrado por grupo (Ronda 1 `n=16` y Ronda 2 `n=9`), laboratorio visual `α`/`β`/potencia y simulador de 2000 pruebas normales para ver cómo la asimetría con `n` pequeño distorsiona `α = 5 %` y cómo `n = 40` lo recupera.
   5. **Condiciones y cierre:** diagnóstico interactivo de 6 casos escolares («Sí se cumplen» vs. «No se cumplen»), tabla resumen de las 3 condiciones, principios didácticos y ticket de salida individual.
 - **Captions dinámicos al pie de cada artefacto/gráfico** y **cápsulas consultables** dentro de cada tema (idea central, investigación didáctica y errores frecuentes con pregunta docente); las **cápsulas de cierre** permanecen bloqueadas y se desbloquean y abren automáticamente solo cuando el grupo publica sus respuestas en el muro.
 - **Muro y discusión en vivo (`#muro`)** con cuatro vistas:
   1. **Por pregunta (y comentarios):** cada respuesta de grupo tiene un hilo de comentarios en vivo para discutir y contra-argumentar entre grupos.
-  2. **Pizarra del curso (gráficos en vivo):** reúne en tiempo real las nubes de promedios (Actividad 2), los intervalos del 95 % con botón docente **Revelar μ = 200 g** y tabla del diagnóstico V/F inicio vs. final (Actividad 3), y la **tabla 2×2 colectiva de Errores Tipo I y II** con botón docente **Revelar máquinas secretas del curso** (Actividad 4).
+  2. **Pizarra del curso (gráficos en vivo):** reúne en tiempo real las nubes de promedios (Actividad 2), los intervalos del 95 % con botón docente **Revelar línea μ = 260 pts** y tabla del diagnóstico V/F inicio vs. final (Actividad 3), y la **tabla 2×2 colectiva de Errores Tipo I y II** con botón docente **Revelar establecimientos secretos del curso** (Actividad 4).
   3. **Por grupo:** recorrido completo de cada equipo.
   4. **Publicaciones y debate:** muro cronológico con hilos de comentarios.
 

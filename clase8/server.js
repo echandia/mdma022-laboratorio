@@ -24,15 +24,15 @@ const ACTS = {
 
 const QUESTIONS = [
   { k: 'act1.ancho', act: 'act1', label: 'Efecto del ancho de intervalo (densidad vs. frecuencia)' },
-  { k: 'act1.ajuste', act: 'act1', label: 'Evaluación del modelo normal en pesos vs. tiempos entre detenciones' },
+  { k: 'act1.ajuste', act: 'act1', label: 'Evaluación del modelo normal en puntajes SIMCE vs. días de inasistencia' },
   { k: 'act1.area', act: 'act1', label: 'Altura de la curva, valor exacto e intervalo' },
   { k: 'act1.mediacion', act: 'act1', label: 'Mediación docente para Actividad 1' },
 
   { k: 'act2.prediccion', act: 'act2', label: 'Predicción previa (n=4 vs. n=16)' },
   { k: 'act2._datos', act: 'act2', label: 'Promedios extraídos por el grupo' },
   { k: 'act2.nubes', act: 'act2', label: 'Comparación de nubes (n=4 vs. n=16)' },
-  { k: 'act2.tcl', act: 'act2', label: 'Nube de promedios de tiempos entre detenciones (TCL)' },
-  { k: 'act2.discusion', act: 'act2', label: 'Estimación vs. 200 g y mediación docente' },
+  { k: 'act2.tcl', act: 'act2', label: 'Nube de promedios de días de inasistencia (TCL)' },
+  { k: 'act2.discusion', act: 'act2', label: 'Estimación vs. 260 pts y mediación docente' },
 
   { k: 'act3._diag', act: 'act3', label: 'Diagnóstico V/F (Inicio vs. Final)' },
   { k: 'act3._ic', act: 'act3', label: 'Intervalos construidos por el grupo' },
