@@ -76,10 +76,9 @@ details.capsule.cap-research{border-color:#d4d6ef}
 details.capsule.cap-research > summary{background:var(--act-soft);color:#363a7c}
 details.capsule.cap-errors{border-color:#ebd0b0}
 details.capsule.cap-errors > summary{background:var(--warn-bg);color:#8a5617}
-details.capsule.cap-guide{border-color:#bfe0cc}
-details.capsule.cap-guide > summary{background:var(--ok-soft);color:#1f5d3b}
 details.capsule.cap-close{border-color:#9fcbb1}
 details.capsule.cap-close > summary{background:#e1f2e8;color:#174b2e}
+.close-lock{margin-top:12px;padding:10px 14px;border-radius:10px;border:1px dashed #b9c9d4;background:#f5f8fa;color:var(--muted);font-size:.87rem}
 
 /* Caption dinámico al pie de cada artefacto/gráfico */
 .artifact-caption{margin-top:10px;padding:10px 13px;border-radius:9px;background:#f2f7f9;border:1px solid #cde2e7;border-left:4px solid var(--accent);font-size:.87rem;color:#213a4d;line-height:1.48}
@@ -478,7 +477,15 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
       <textarea data-k="act1.mediacion" data-l="Mediación docente para Actividad 1"></textarea>
     </div>
 
-    <details class="capsule cap-close" style="margin-top:14px">
+    <div class="actions">
+      <button type="button" data-publish="act1">Publicar en el muro</button>
+      <button type="button" class="ghost" data-copy="act1">Copiar respuestas</button>
+      <span class="msg" data-msg="act1"></span>
+    </div>
+    <textarea class="copybox" data-copybox="act1" readonly></textarea>
+
+    <div class="close-lock" data-lock-act="act1">🔒 <b>Cierre del Tema 1 bloqueado:</b> publiquen las respuestas del grupo en el muro para desbloquear y abrir la cápsula de cierre.</div>
+    <details class="capsule cap-close" data-close-act="act1" style="margin-top:12px;display:none">
       <summary>✅ Cápsula de cierre · Lo que se institucionaliza y condición aprendida (Tema 1)</summary>
       <div class="cap-body">
         <div class="inst" style="margin-top:0"><b>Condición 1 · El modelo normal se verifica, no se supone:</b> se revisa la forma del histograma (simetría, un pico, colas) y se comprueba la regla 68–95 con los datos. En los pesos de galletas se cumple (68 % y 96 %); en los tiempos entre detenciones no (86 % a 1 DE, asimetría fuerte y ~15 % de tiempos negativos).</div>
@@ -490,13 +497,6 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
         </ol>
       </div>
     </details>
-
-    <div class="actions">
-      <button type="button" data-publish="act1">Publicar en el muro</button>
-      <button type="button" class="ghost" data-copy="act1">Copiar respuestas</button>
-      <span class="msg" data-msg="act1"></span>
-    </div>
-    <textarea class="copybox" data-copybox="act1" readonly></textarea>
   </div>
 </section>
 
@@ -541,13 +541,6 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
               <tr><td>«Los tiempos entre detenciones son asimétricos, así que sus promedios también lo serán».</td><td>Forma de la población con forma de x̄.</td><td>¿Qué forma tiene la nube de promedios de 16 tiempos?</td></tr>
             </table>
           </div>
-        </div>
-      </details>
-      <details class="capsule cap-guide">
-        <summary>🧭 Cápsula de aula · Cómo gestionar la Actividad 2 (valores esperados)</summary>
-        <div class="cap-body">
-          <p><b>Secuencia clave:</b> Siempre pedir que <b>predigan antes de muestrear</b>. Con 25 estudiantes las nubes son pequeñas: al final, proyecten una simulación con miles de muestras y escriban <b>DE(X̄) = σ/√n después</b> de ver las nubes.</p>
-          <p style="margin-bottom:0"><b>Valores esperados:</b> Con n = 4 (pesos), promedios centrados en 200 g con DE ≈ 2 g (casi todos entre 196 y 204). Con n = 16, DE ≈ 1 g (casi todos entre 198 y 202: la mitad de ancho). En los tiempos entre detenciones con n = 16, promedios centrados en 5 min con DE ≈ 1,2 min, mucho más simétricos que los tiempos individuales.</p>
         </div>
       </details>
     </div>
@@ -654,7 +647,15 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
       <textarea data-k="act2.discusion" data-l="Variabilidad del promedio y mediación docente"></textarea>
     </div>
 
-    <details class="capsule cap-close" style="margin-top:14px">
+    <div class="actions">
+      <button type="button" data-publish="act2">Publicar en el muro</button>
+      <button type="button" class="ghost" data-copy="act2">Copiar respuestas</button>
+      <span class="msg" data-msg="act2"></span>
+    </div>
+    <textarea class="copybox" data-copybox="act2" readonly></textarea>
+
+    <div class="close-lock" data-lock-act="act2">🔒 <b>Cierre del Tema 2 bloqueado:</b> publiquen las respuestas del grupo en el muro para desbloquear y abrir la cápsula de cierre.</div>
+    <details class="capsule cap-close" data-close-act="act2" style="margin-top:12px;display:none">
       <summary>✅ Cápsula de cierre · Lo que se institucionaliza y condición aprendida (Tema 2)</summary>
       <div class="cap-body">
         <div class="inst" style="margin-top:0"><b>Condición 2 · Normalidad de x̄:</b> X̄ es normal si la población es normal, o aproximadamente normal si <b>n es suficientemente grande</b> (TCL). Con muestras aleatorias e independientes siempre se cumple E(X̄) = μ y DE(X̄) = σ/√n, pero qué tan grande debe ser n para que x̄ pierda la asimetría depende de cuán asimétrica sea la población.</div>
@@ -666,13 +667,6 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
         </ol>
       </div>
     </details>
-
-    <div class="actions">
-      <button type="button" data-publish="act2">Publicar en el muro</button>
-      <button type="button" class="ghost" data-copy="act2">Copiar respuestas</button>
-      <span class="msg" data-msg="act2"></span>
-    </div>
-    <textarea class="copybox" data-copybox="act2" readonly></textarea>
   </div>
 </section>
 
@@ -719,13 +713,6 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
             <div class="info-box" style="margin:0"><b>Olivo, Batanero y Díaz (2008):</b> Dificultades principales: lectura bayesiana del nivel de confianza, no ver qué cambia la anchura, y referir el IC al estadístico o los datos y no al parámetro.</div>
             <div class="info-box" style="margin:0"><b>Roldán López de Hierro (2020):</b> En Bachillerato, solo un <b>40 %</b> resolvió completa y correctamente un problema de intervalos de confianza.</div>
           </div>
-        </div>
-      </details>
-      <details class="capsule cap-guide">
-        <summary>🧭 Cápsula de aula · Cómo gestionar la Actividad 3 (y el momento de revelación)</summary>
-        <div class="cap-body">
-          <p><b>Secuencia clave:</b> (1) Aplicar el diagnóstico V/F <b>sin discutir</b>. (2) Que todos construyan y publiquen su intervalo <b>antes de revelar μ = 200</b>. (3) Trazar la línea de μ en la pizarra colectiva y contar cuántos fallaron. (4) Si ninguno falla, preguntar: <i>«¿significa que el 100 % acierta?»</i> y proyectar la simulación de 100 intervalos. (5) Volver al diagnóstico al final.</p>
-          <p style="margin-bottom:0"><b>Valores esperados:</b> Con 25 intervalos del 95 %, en promedio 1 o 2 no contienen 200 (puede ser 0 o 3: también varía). Los de 90 % son más angostos y fallan más; los de n = 4 son el doble de anchos.</p>
         </div>
       </details>
     </div>
@@ -845,7 +832,15 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
       <textarea data-k="act3.significado" data-l="Significado del 95 % y revisión del diagnóstico"></textarea>
     </div>
 
-    <details class="capsule cap-close" style="margin-top:14px">
+    <div class="actions">
+      <button type="button" data-publish="act3">Publicar en el muro</button>
+      <button type="button" class="ghost" data-copy="act3">Copiar respuestas</button>
+      <span class="msg" data-msg="act3"></span>
+    </div>
+    <textarea class="copybox" data-copybox="act3" readonly></textarea>
+
+    <div class="close-lock" data-lock-act="act3">🔒 <b>Cierre del Tema 3 bloqueado:</b> publiquen las respuestas del grupo en el muro para desbloquear y abrir la cápsula de cierre.</div>
+    <details class="capsule cap-close" data-close-act="act3" style="margin-top:12px;display:none">
       <summary>✅ Cápsula de cierre · Lo que se institucionaliza y condiciones aprendidas (Tema 3)</summary>
       <div class="cap-body">
         <div class="inst" style="margin-top:0"><b>Condiciones para usar el intervalo normal x̄ ± z · σ/√n:</b> (1) muestra aleatoria con observaciones independientes; (2) distribución de x̄ aproximadamente normal (población normal, o bien n grande cuando la población es asimétrica). Con datos muy asimétricos y n pequeño (n = 4 o 5), el intervalo simétrico falla casi solo hacia un lado y produce extremos negativos sin sentido; al aumentar n (n = 40), el TCL equilibra las fallas y el modelo normal vuelve a funcionar bien.</div>
@@ -857,13 +852,6 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
         </ol>
       </div>
     </details>
-
-    <div class="actions">
-      <button type="button" data-publish="act3">Publicar en el muro</button>
-      <button type="button" class="ghost" data-copy="act3">Copiar respuestas</button>
-      <span class="msg" data-msg="act3"></span>
-    </div>
-    <textarea class="copybox" data-copybox="act3" readonly></textarea>
   </div>
 </section>
 
@@ -917,13 +905,6 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
               <tr><td>«α y el valor p son lo mismo».</td><td>Umbral previo con resultado.</td><td>¿Cuál se fija antes de mirar los datos?</td></tr>
             </table>
           </div>
-        </div>
-      </details>
-      <details class="capsule cap-guide">
-        <summary>🧭 Cápsula de aula · Cómo gestionar la Actividad 4 (valores esperados)</summary>
-        <div class="cap-body">
-          <p><b>Preparación:</b> Repartir en secreto a la mitad de los grupos la máquina que funciona bien (μ = 200 g) y a la otra mitad la máquina que llena de menos (μ = 197 g), sin que puedan distinguirse a simple vista.</p>
-          <p style="margin-bottom:0"><b>Valores esperados:</b> Máquina buena: cerca del <b>5 %</b> rechaza (error tipo I). Máquina que llena de menos: con n = 16, cerca del <b>9 %</b> no rechaza (error tipo II); con n = 9, cerca del <b>27 %</b> no rechaza. Hagan varias rondas para que aparezcan errores en la tabla del curso y cierren con una simulación.</p>
         </div>
       </details>
     </div>
@@ -1122,7 +1103,15 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
       <textarea data-k="act4.valorp" data-l="Interpretación del valor p y condicional invertida"></textarea>
     </div>
 
-    <details class="capsule cap-close" style="margin-top:14px">
+    <div class="actions">
+      <button type="button" data-publish="act4">Publicar en el muro</button>
+      <button type="button" class="ghost" data-copy="act4">Copiar respuestas</button>
+      <span class="msg" data-msg="act4"></span>
+    </div>
+    <textarea class="copybox" data-copybox="act4" readonly></textarea>
+
+    <div class="close-lock" data-lock-act="act4">🔒 <b>Cierre del Tema 4 bloqueado:</b> publiquen las respuestas del grupo en el muro para desbloquear y abrir la cápsula de cierre.</div>
+    <details class="capsule cap-close" data-close-act="act4" style="margin-top:12px;display:none">
       <summary>✅ Cápsula de cierre · Lo que se institucionaliza y condiciones aprendidas (Tema 4)</summary>
       <div class="cap-body">
         <div class="inst" style="margin-top:0"><b>Condiciones para que α real ≈ 5 % en la prueba normal:</b> muestra aleatoria e independiente, y distribución de x̄ aproximadamente normal (población normal, o bien n grande si la población es asimétrica). Con tiempos muy asimétricos y n = 4, la cola izquierda de x̄ no es normal y el error tipo I real cae cerca del 1 % en lugar del 5 % declarado; al subir a n = 40, el TCL acerca nuevamente el α real al 5 %.</div>
@@ -1134,13 +1123,6 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
         </ol>
       </div>
     </details>
-
-    <div class="actions">
-      <button type="button" data-publish="act4">Publicar en el muro</button>
-      <button type="button" class="ghost" data-copy="act4">Copiar respuestas</button>
-      <span class="msg" data-msg="act4"></span>
-    </div>
-    <textarea class="copybox" data-copybox="act4" readonly></textarea>
   </div>
 </section>
 
@@ -1570,6 +1552,25 @@ let gAct2 = { a4:null, a16:null, c16:null };
 let gAct3 = { sample:null, x16:null, x4:null, s16:null, diagIni:[null,null,null,null,null], diagFin:[null,null,null,null,null] };
 let gAct4 = { round:1, deck:null, sample:null, x16:null, z16:null, p16:null, dec16:null, x9:null, z9:null, p9:null, dec9:null, revealed:false, runs:[] };
 let gAct5 = { ans:[null,null,null,null,null,null], checked:false };
+let publishedActs = {};
+
+function updateCloseCapsules(justUnlockedAct){
+  const ident = currentGroupIdentity();
+  const livePub = (ident && liveState.groups[ident.id] && liveState.groups[ident.id].published) || {};
+  ["act1","act2","act3","act4"].forEach(act => {
+    const det = $('[data-close-act="' + act + '"]');
+    const lock = $('[data-lock-act="' + act + '"]');
+    const unlocked = !!(publishedActs[act] || livePub[act]);
+    if(det){
+      det.style.display = unlocked ? "" : "none";
+      det.open = unlocked;
+      if(unlocked && justUnlockedAct === act){
+        try { det.scrollIntoView({ behavior:"smooth", block:"nearest" }); } catch(e){}
+      }
+    }
+    if(lock) lock.style.display = unlocked ? "none" : "";
+  });
+}
 
 function loadAnswers(){
   let data = {};
@@ -1582,23 +1583,28 @@ function loadAnswers(){
   else gAct3.diagFin = [null,null,null,null,null];
   if(data.__condAns && Array.isArray(data.__condAns)) gAct5.ans = data.__condAns;
   else gAct5.ans = [null,null,null,null,null,null];
+  publishedActs = (data.__publishedActs && typeof data.__publishedActs === "object") ? Object.assign({}, data.__publishedActs) : {};
   renderDiagTable();
   renderCondCases();
+  updateCloseCapsules();
   assignSecretDeck(gAct4.round);
   lastSentValues = {};
 }
 let saveTimer = null;
-function saveAnswersLocal(){
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
+function saveAnswersLocal(immediate){
+  const writeNow = () => {
     const data = {};
     $$("[data-k]").forEach(f => { if(f.value) data[f.dataset.k] = f.value; });
     data.__integrantes = $("#integrantes").value;
     data.__diagIni = gAct3.diagIni;
     data.__diagFin = gAct3.diagFin;
     data.__condAns = gAct5.ans;
+    data.__publishedActs = publishedActs;
     lset(key(), JSON.stringify(data));
-  }, 240);
+  };
+  clearTimeout(saveTimer);
+  if(immediate){ writeNow(); return; }
+  saveTimer = setTimeout(writeNow, 240);
 }
 
 /* ---------- utilidades de estado de conexión y copiar ---------- */
@@ -1815,6 +1821,7 @@ function mergePacket(pkt, skipPersist){
     }
     if(ts > (prev.updatedAt || 0)) prev.updatedAt = ts;
     liveState.groups[gid] = prev;
+    if(pkt.pub && pkt.a) updateCloseCapsules();
   }
 
   if(changed && !skipPersist){
@@ -2028,7 +2035,13 @@ document.addEventListener("click", async e => {
     const ok = await syncActivity(act, true, true);
     bpub.disabled = false;
     if(ok){
-      msg.textContent = (act === "ticket" ? "Ticket enviado al muro (" : "Publicado en el muro y pizarra en vivo (") + fmtTime(Date.now()) + ").";
+      const hasClose = !!$('[data-close-act="' + act + '"]');
+      if(hasClose){
+        publishedActs[act] = true;
+        saveAnswersLocal(true);
+        updateCloseCapsules(act);
+      }
+      msg.textContent = (act === "ticket" ? "Ticket enviado al muro (" : "Publicado en el muro y pizarra en vivo (") + fmtTime(Date.now()) + (hasClose ? "). Cápsula de cierre abierta." : ").");
       msg.className = "msg ok";
     } else {
       msg.textContent = "Guardado en este navegador. Sin conexión a la nube: se copió el texto para compartir.";
