@@ -38,14 +38,14 @@ const QUESTIONS = [
   { k: 'act3._ic', act: 'act3', label: 'Intervalos construidos por el grupo' },
   { k: 'act3.anchura', act: 'act3', label: 'Tensión entre confianza, n y anchura' },
   { k: 'act3.falla', act: 'act3', label: 'Incertidumbre antes de revelar μ e intervalos que fallan' },
-  { k: 'act3.condiciones', act: 'act3', label: 'Cobertura real al variar condiciones (z vs. t, normal vs. asimétrica)' },
+  { k: 'act3.condiciones', act: 'act3', label: 'Cobertura y simetría al variar población (normal vs. asimétrica) y n' },
   { k: 'act3.significado', act: 'act3', label: 'Significado del 95 % y cambio en el diagnóstico' },
 
   { k: 'act4.hipotesis', act: 'act4', label: 'Hipótesis nula (H₀) y alternativa (H₁)' },
   { k: 'act4._prueba', act: 'act4', label: 'Resultados y decisiones (Ronda 1 y Ronda 2)' },
   { k: 'act4.conclusion', act: 'act4', label: 'Conclusión en contexto y efecto de n=9' },
   { k: 'act4.errores', act: 'act4', label: 'Errores tipo I y tipo II en contexto' },
-  { k: 'act4.condiciones', act: 'act4', label: 'α real vs. α declarado al romper condiciones' },
+  { k: 'act4.condiciones', act: 'act4', label: 'α real vs. α declarado (normal vs. asimétrica y efecto de n)' },
   { k: 'act4.valorp', act: 'act4', label: 'Interpretación del valor p y condicional invertida' },
 
   { k: 'act5._casos', act: 'act5', label: 'Diagnóstico de los 6 casos de condiciones' },

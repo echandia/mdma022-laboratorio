@@ -703,10 +703,10 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
               </table>
             </div>
             <div class="info-box" style="margin:0">
-              <b>¿Y si σ es desconocida?</b><br>
-              Se usa la desviación estándar muestral <b>s</b> y la distribución <b>t de Student</b> con n − 1 grados de libertad, bajo normalidad:
-              <div class="eq">x̄ ± t<sub>n−1</sub> · (s / √n)</div>
-              Con n = 16 y 95 %, <b>t<sub>15</sub> = 2,131</b> (en vez de 1,96): el intervalo resulta algo más ancho porque estima también la dispersión.
+              <b>La tensión que debe quedar clara:</b><br>
+              Para ganar confianza sin cambiar el tamaño de muestra hay que aceptar un intervalo <b>más ancho</b> (menos preciso).
+              <div class="eq">Margen = z · (σ / √n)</div>
+              La única forma de ganar precisión <b>sin perder confianza</b> es aumentar <b>n</b>: cuadruplicar n reduce el margen a la mitad.
             </div>
           </div>
         </div>
@@ -756,7 +756,6 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
     <div class="ctrl-row">
       <button type="button" id="btnDrawCI">Pesar muestra de 16 paquetes (con reposición)</button>
       <label class="chk"><input type="checkbox" id="ciShowMu"> Revelar μ = 200 g en nuestro gráfico</label>
-      <label class="chk"><input type="checkbox" id="ciShowT"> Mostrar también IC con t de Student (si σ fuera desconocida)</label>
       <button type="button" class="ok small" id="btnSendAct3Board">Enviar nuestro IC 95 % a la pizarra del curso</button>
       <span class="msg" id="act3BoardMsg"></span>
     </div>
@@ -769,7 +768,6 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
           <tr><td><b>95 %, n = 16</b></td><td>x̄ ± 1,96</td><td id="ci95Res">—</td><td class="c">3,92</td></tr>
           <tr><td><b>90 %, n = 16</b></td><td>x̄ ± 1,64</td><td id="ci90Res">—</td><td class="c">3,29</td></tr>
           <tr><td><b>95 %, n = 4</b> (4 primeros)</td><td>x̄₄ ± 3,92</td><td id="ci4Res">—</td><td class="c">7,84</td></tr>
-          <tr id="ciTRow" style="display:none"><td><b>95 %, t-Student</b> (σ desc.)</td><td>x̄ ± 2,131 · s/4</td><td id="ciTRes">—</td><td class="c" id="ciTW">—</td></tr>
         </table>
       </div>
       <div>
@@ -790,18 +788,13 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
         <button type="button" class="active" data-dance-deck="A">Pesos de paquetes (normal)</button>
         <button type="button" data-dance-deck="C">Tiempos entre detenciones (asimétrica)</button>
       </div>
-      <div class="seg" role="group" aria-label="Método del intervalo">
-        <button type="button" class="active" data-dance-method="z_sigma">z con σ conocida</button>
-        <button type="button" data-dance-method="z_s">s con z (sin t)</button>
-        <button type="button" data-dance-method="t_s">s con t de Student</button>
-      </div>
-    </div>
-    <div class="ctrl-row">
       <div class="seg" role="group" aria-label="Nivel de confianza">
         <button type="button" data-dance-conf="90">90 %</button>
         <button type="button" class="active" data-dance-conf="95">95 %</button>
         <button type="button" data-dance-conf="99">99 %</button>
       </div>
+    </div>
+    <div class="ctrl-row">
       <div class="seg" role="group" aria-label="Tamaño de muestra">
         <button type="button" data-dance-n="4">n = 4</button>
         <button type="button" data-dance-n="5">n = 5</button>
@@ -823,10 +816,10 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
     <div class="stats" id="danceStats"></div>
     <div class="artifact-caption" id="danceCaption"></div>
     <div id="danceHistWrap" style="margin-top:12px;display:none">
-      <h4 style="margin:0 0 6px">Historial de condiciones probadas (cobertura real vs. prometida)</h4>
+      <h4 style="margin:0 0 6px">Historial de condiciones probadas (cobertura real y simetría de fallas)</h4>
       <div class="table-wrap">
         <table id="danceHistTable">
-          <tr><th>Población</th><th class="c">n</th><th>Método</th><th class="c">Conf. declarada</th><th class="c">Intervalos</th><th class="c">Cobertura real</th></tr>
+          <tr><th>Población</th><th class="c">n</th><th class="c">Conf. declarada</th><th class="c">Intervalos</th><th class="c">Cobertura real</th><th class="c">Fallas (&lt; μ / &gt; μ)</th></tr>
         </table>
       </div>
     </div>
@@ -844,8 +837,8 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
       <textarea data-k="act3.falla" data-l="Incertidumbre antes de revelar μ e intervalos que fallan"></textarea>
     </div>
     <div class="field">
-      <label>3. ¿Cumple siempre el 95 % su promesa? (Condiciones) <span class="hint">Prueben con +1000 en el Artefacto 3C: (a) Pesos de paquetes (normal), n = 5, «s con z» vs. «s con t»; (b) Tiempos entre detenciones (asimétrica), método t, n = 5 vs. n = 40. ¿Qué cobertura real obtuvieron y por qué?</span></label>
-      <textarea data-k="act3.condiciones" data-l="Cobertura real al variar condiciones (z vs. t, normal vs. asimétrica)"></textarea>
+      <label>3. ¿Cumple siempre el modelo normal con su promesa? (Asimetría y n) <span class="hint">Prueben con +1000 en el Artefacto 3C: comparen Pesos de paquetes (normal) vs. Tiempos entre detenciones (asimétrica) con n = 4 y con n = 40. ¿Qué ocurre con los extremos negativos y con el balance de fallas por debajo y por encima de μ?</span></label>
+      <textarea data-k="act3.condiciones" data-l="Cobertura y simetría al variar población (normal vs. asimétrica) y n"></textarea>
     </div>
     <div class="field">
       <label>4. Significado del 95 % y cambio en el diagnóstico <span class="hint">¿A qué se refiere el 95 %: a su intervalo o al procedimiento? ¿Qué afirmaciones del diagnóstico V/F cambiaron al final y por qué?</span></label>
@@ -855,12 +848,12 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
     <details class="capsule cap-close" style="margin-top:14px">
       <summary>✅ Cápsula de cierre · Lo que se institucionaliza y condiciones aprendidas (Tema 3)</summary>
       <div class="cap-body">
-        <div class="inst" style="margin-top:0"><b>Condiciones para que el 95 % se cumpla:</b> (1) muestra aleatoria con observaciones independientes; (2) x̄ aproximadamente normal (población normal o n grande); (3) si σ es desconocida y se usa s, hay que usar <b>t de Student</b> y no z. Con n = 5 y s con z, la cobertura cae a ~87 % (con t vuelve a ~95 %). Con población asimétrica y n = 5, ni la t llega al 95 % (~88 %); con n = 40 se acerca (~93 %).</div>
+        <div class="inst" style="margin-top:0"><b>Condiciones para usar el intervalo normal x̄ ± z · σ/√n:</b> (1) muestra aleatoria con observaciones independientes; (2) distribución de x̄ aproximadamente normal (población normal, o bien n grande cuando la población es asimétrica). Con datos muy asimétricos y n pequeño (n = 4 o 5), el intervalo simétrico falla casi solo hacia un lado y produce extremos negativos sin sentido; al aumentar n (n = 40), el TCL equilibra las fallas y el modelo normal vuelve a funcionar bien.</div>
         <ol style="margin:0;padding-left:18px">
           <li>El intervalo estima el <b>parámetro μ</b>; no describe los pesos individuales de los paquetes.</li>
           <li>El nivel de confianza describe el <b>procedimiento</b>: cerca del 95 % de los intervalos construidos así contienen μ.</li>
           <li>Un intervalo particular <b>contiene o no contiene μ</b>; no sabemos cuál de los dos casos es.</li>
-          <li>Más confianza implica <b>más anchura</b>; más datos implican <b>menos anchura</b>. Si σ es desconocida, se usa s y la t de Student.</li>
+          <li>Más confianza implica <b>más anchura</b>; más datos implican <b>menos anchura</b> (la única forma de ganar precisión sin perder confianza).</li>
         </ol>
       </div>
     </details>
@@ -1086,15 +1079,10 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
     </div>
     <div class="ctrl-row">
       <div class="seg" role="group" aria-label="Tamaño muestral">
-        <button type="button" data-htc-n="5">n = 5</button>
+        <button type="button" data-htc-n="4">n = 4</button>
         <button type="button" data-htc-n="9">n = 9</button>
         <button type="button" class="active" data-htc-n="16">n = 16</button>
         <button type="button" data-htc-n="40">n = 40</button>
-      </div>
-      <div class="seg" role="group" aria-label="Método estadístico">
-        <button type="button" class="active" data-htc-method="z_sigma">z con σ conocida</button>
-        <button type="button" data-htc-method="z_s">s con z (sin t)</button>
-        <button type="button" data-htc-method="t_s">s con t de Student</button>
       </div>
       <button type="button" class="small" id="btnRunHTC">Simular 2000 pruebas (α = 5 %)</button>
       <button type="button" class="small ghost" id="btnClearHTC">Limpiar historial</button>
@@ -1102,13 +1090,13 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
     <div class="stats" id="htcStats"></div>
     <div class="artifact-caption" id="htcCaption">
       <strong class="cap-tag">Caption · α declarado vs. α real</strong>
-      Cada clic repite la prueba unilateral (α = 5 %) <b>2000 veces</b> con muestras nuevas. Si <b>H₀ es verdadera</b>, el porcentaje de rechazos debería ser ~5 %. Prueben qué pasa con <b>n = 5 usando s con z</b> o con los <b>tiempos entre detenciones (asimétricos)</b>.
+      Cada clic repite la prueba normal unilateral (α = 5 %) <b>2000 veces</b> con muestras nuevas. Si <b>H₀ es verdadera</b>, el porcentaje de rechazos debería ser ~5 %. Prueben qué ocurre con los <b>tiempos entre detenciones (población asimétrica)</b> cuando <b>n = 4</b> frente a <b>n = 40</b>.
     </div>
     <div id="htcHistWrap" style="margin-top:10px;display:none">
-      <h4 style="margin:0 0 6px">Historial de condiciones (prueba unilateral con α declarado = 5 %)</h4>
+      <h4 style="margin:0 0 6px">Historial de condiciones (prueba normal unilateral con α declarado = 5 %)</h4>
       <div class="table-wrap">
         <table id="htcHistTable">
-          <tr><th>Realidad</th><th>Población</th><th class="c">n</th><th>Método</th><th class="c">% Rechazos</th><th>Lectura</th></tr>
+          <tr><th>Realidad</th><th>Población</th><th class="c">n</th><th class="c">% Rechazos</th><th>Lectura</th></tr>
         </table>
       </div>
     </div>
@@ -1126,8 +1114,8 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
       <textarea data-k="act4.errores" data-l="Errores tipo I y II en contexto"></textarea>
     </div>
     <div class="field">
-      <label>3. ¿Cuándo α = 5 % deja de cumplirse? (Condiciones) <span class="hint">En el Artefacto 4C con H₀ verdadera, comparen (a) pesos normal, n=16, z con σ; (b) pesos normal, n=5, s con z; (c) tiempos entre detenciones (asimétrica), n=5, s con t. ¿Qué ocurre con el error tipo I real?</span></label>
-      <textarea data-k="act4.condiciones" data-l="α real vs. α declarado al romper condiciones"></textarea>
+      <label>3. ¿Cuándo α = 5 % deja de cumplirse? (Asimetría y n) <span class="hint">En el Artefacto 4C con H₀ verdadera, comparen Pesos (normal) vs. Tiempos entre detenciones (asimétrica) para n = 4, n = 16 y n = 40. ¿Por qué el error tipo I real se aleja del 5 % cuando la población es asimétrica y n es pequeño?</span></label>
+      <textarea data-k="act4.condiciones" data-l="α real vs. α declarado (normal vs. asimétrica y efecto de n)"></textarea>
     </div>
     <div class="field">
       <label>4. Interpretación del valor p y mediación <span class="hint">¿El valor p de su grupo es la probabilidad de que su máquina esté bien? ¿Cómo trabajarían la confusión de invertir la condicional desde 3.º medio FG?</span></label>
@@ -1137,7 +1125,7 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
     <details class="capsule cap-close" style="margin-top:14px">
       <summary>✅ Cápsula de cierre · Lo que se institucionaliza y condiciones aprendidas (Tema 4)</summary>
       <div class="cap-body">
-        <div class="inst" style="margin-top:0"><b>Condiciones para que α real = 5 %:</b> muestra aleatoria e independiente, x̄ aproximadamente normal (población normal o n grande) y el estadístico correcto (z si σ es conocida; t si se usa s). Si se usa s con z y n pequeño, la prueba rechaza H₀ verdadera mucho más del 5 % de las veces.</div>
+        <div class="inst" style="margin-top:0"><b>Condiciones para que α real ≈ 5 % en la prueba normal:</b> muestra aleatoria e independiente, y distribución de x̄ aproximadamente normal (población normal, o bien n grande si la población es asimétrica). Con tiempos muy asimétricos y n = 4, la cola izquierda de x̄ no es normal y el error tipo I real cae cerca del 1 % en lugar del 5 % declarado; al subir a n = 40, el TCL acerca nuevamente el α real al 5 %.</div>
         <ol style="margin:0;padding-left:18px">
           <li>Una prueba compara el promedio observado con lo que <b>produciría el modelo si H₀ fuera cierta</b>.</li>
           <li>El valor p es <b>P(promedio tan extremo | H₀)</b>; <b>no</b> es la probabilidad de que H₀ sea verdadera.</li>
@@ -1160,8 +1148,8 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
 <section class="view" id="v-cierre">
   <div class="card">
     <div class="kicker">Actividad 5 · Síntesis aplicada <span class="oa">¿Se cumplen las condiciones?</span></div>
-    <h2>¿Qué procedimiento corresponde en cada caso?</h2>
-    <p class="lead">Para cada situación escolar o cotidiana, decidan en grupo si corresponde usar <b>z con σ conocida</b>, <b>t de Student (con s)</b> o si <b>no se cumplen las condiciones</b> para hacer inferencia sobre la media. Luego contrasten con la retroalimentación didáctica.</p>
+    <h2>¿Se cumplen las condiciones del modelo normal en cada caso?</h2>
+    <p class="lead">Para cada situación escolar o cotidiana, decidan en grupo si <b>se cumplen</b> o <b>no se cumplen</b> las condiciones para aplicar la inferencia normal sobre la media (aleatoriedad, independencia y normalidad de x̄ según forma de la población y tamaño de muestra). Luego contrasten con la retroalimentación didáctica.</p>
 
     <div id="condCasesBox"></div>
     <div class="actions" style="margin-top:12px">
@@ -1169,19 +1157,18 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
       <span class="msg" id="condCasesScore"></span>
     </div>
 
-    <h3 style="margin-top:1.3em">Las cuatro condiciones de la inferencia sobre la media</h3>
+    <h3 style="margin-top:1.3em">Las tres condiciones de la inferencia normal sobre la media</h3>
     <div class="table-wrap">
       <table>
         <tr><th>Condición</th><th>Por qué importa</th><th>Cómo se revisa en aula</th></tr>
-        <tr><td><b>1. Muestra aleatoria</b></td><td>Sin azar, x̄ puede estar sesgado y ninguna fórmula (ni z ni t) lo corrige.</td><td>¿Cómo se eligieron los datos? ¿Pudo influir quien los eligió o quién respondió?</td></tr>
-        <tr><td><b>2. Independencia</b></td><td>La fórmula DE(X̄) = σ/√n supone observaciones independientes.</td><td>Muestreo con reposición, o muestra menor que el 10 % de la población (sin conglomerados tratados como individuos).</td></tr>
-        <tr><td><b>3. Normalidad de x̄</b></td><td>Tanto z como t suponen que la distribución de x̄ es aproximadamente normal.</td><td>Población normal (mirar histograma/asimetría) o n grande; más grande cuanto más asimétrica sea la población.</td></tr>
-        <tr><td><b>4. σ conocida o desconocida</b></td><td>Si se usa la DE muestral s en lugar de σ, la variabilidad extra exige usar <b>t de Student</b>.</td><td>¿De dónde viene la desviación estándar que estamos usando? En la práctica casi siempre se estima con s.</td></tr>
+        <tr><td><b>1. Muestra aleatoria</b></td><td>Sin azar, x̄ puede estar sesgado y ninguna fórmula estadística corrige el sesgo de selección.</td><td>¿Cómo se eligieron los datos? ¿Pudo influir quien los eligió o quién decidió responder?</td></tr>
+        <tr><td><b>2. Independencia</b></td><td>La fórmula DE(X̄) = σ/√n supone observaciones independientes entre sí.</td><td>Muestreo con reposición, o muestra menor que el 10 % de la población (sin conglomerados tratados como individuos).</td></tr>
+        <tr><td><b>3. Normalidad de x̄</b></td><td>Los intervalos y pruebas normales suponen que la distribución del promedio x̄ es aproximadamente normal.</td><td>Población aproximadamente normal (revisar histograma/asimetría) o n suficientemente grande (TCL); más grande cuanto más asimétrica sea la población.</td></tr>
       </table>
     </div>
 
     <div class="field" style="margin-top:14px">
-      <label>Síntesis del grupo · Actividad 5 <span class="hint">¿Cuál de las 4 condiciones suelen omitir con más frecuencia los textos escolares y cómo la instalarían como hábito antes de aplicar fórmulas?</span></label>
+      <label>Síntesis del grupo · Actividad 5 <span class="hint">¿Cuál de las 3 condiciones suelen omitir con más frecuencia los textos escolares y cómo la instalarían como hábito antes de aplicar fórmulas?</span></label>
       <textarea data-k="act5.condiciones" data-l="Reflexión sobre las condiciones de la inferencia"></textarea>
     </div>
     <div class="actions">
@@ -1416,16 +1403,6 @@ function skewness(arr){
   if(s === 0) return 0;
   return arr.reduce((acc,v)=>acc+Math.pow((v-m)/s,3),0)/arr.length;
 }
-// Valores críticos exactos de t de Student por tamaño muestral n (df = n - 1)
-const T_CRIT_TWO = {
-  4:  { 90:2.3534, 95:3.1824, 99:5.8409 },
-  5:  { 90:2.1318, 95:2.7764, 99:4.6041 },
-  9:  { 90:1.8595, 95:2.3060, 99:3.3554 },
-  16: { 90:1.7531, 95:2.1314, 99:2.9467 },
-  40: { 90:1.6849, 95:2.0227, 99:2.7079 },
-  64: { 90:1.6694, 95:1.9983, 99:2.6561 }
-};
-const T_CRIT_ONE_05 = { 4:2.3534, 5:2.1318, 9:1.8595, 16:1.7531, 40:1.6849, 64:1.6694 };
 function normalPdf(x, mu=0, sd=1){
   const z = (x - mu) / sd;
   return Math.exp(-0.5 * z * z) / (sd * Math.sqrt(2 * Math.PI));
@@ -1496,14 +1473,14 @@ const QUESTIONS = [
   { k:"act3._ic", act:"act3", label:"Intervalos construidos por el grupo (95 % n=16, 90 %, n=4)" },
   { k:"act3.anchura", act:"act3", label:"Tensión entre confianza, tamaño de muestra y anchura" },
   { k:"act3.falla", act:"act3", label:"Incertidumbre antes de revelar μ e intervalos que fallan" },
-  { k:"act3.condiciones", act:"act3", label:"Cobertura real al variar condiciones (z vs. t, normal vs. asimétrica)" },
+  { k:"act3.condiciones", act:"act3", label:"Cobertura y simetría al variar población (normal vs. asimétrica) y n" },
   { k:"act3.significado", act:"act3", label:"Significado del 95 % y cambio en el diagnóstico" },
 
   { k:"act4.hipotesis", act:"act4", label:"Hipótesis nula (H₀) y alternativa (H₁)" },
   { k:"act4._prueba", act:"act4", label:"Resultados y decisiones del grupo (Ronda 1 n=16 y Ronda 2 n=9)" },
   { k:"act4.conclusion", act:"act4", label:"Conclusión en contexto (con condicional) y efecto de pasar a n=9" },
   { k:"act4.errores", act:"act4", label:"Errores tipo I y tipo II: gravedad e incertidumbre previa" },
-  { k:"act4.condiciones", act:"act4", label:"α real vs. α declarado al romper condiciones" },
+  { k:"act4.condiciones", act:"act4", label:"α real vs. α declarado (normal vs. asimétrica y efecto de n)" },
   { k:"act4.valorp", act:"act4", label:"Interpretación del valor p y condicional invertida" },
 
   { k:"act5._casos", act:"act5", label:"Diagnóstico de los 6 casos de condiciones" },
@@ -1690,7 +1667,7 @@ function act4Summary(){
 
 function act5CasesSummary(){
   if(!gAct5.ans.some(Boolean)) return "";
-  const map = { z:"z(σ)", t:"t(s)", no:"No procede" };
+  const map = { si:"Sí se cumplen", no:"No se cumplen" };
   return gAct5.ans.map((v,i) => "C" + (i+1) + ":" + (map[v] || "—")).join(" · ");
 }
 
@@ -2734,21 +2711,15 @@ function renderGroupCI(){
     return;
   }
 
-  const showT = $("#ciShowT").checked;
-  $("#ciTRow").style.display = showT ? "" : "none";
-  const tHalf = 2.131 * (gAct3.s16 / 4);
   $("#ci95Res").textContent = "[" + fmt(gAct3.x16-1.96) + " ; " + fmt(gAct3.x16+1.96) + "]";
   $("#ci90Res").textContent = "[" + fmt(gAct3.x16-1.6449) + " ; " + fmt(gAct3.x16+1.6449) + "]";
   $("#ci4Res").textContent = "[" + fmt(gAct3.x4-3.92) + " ; " + fmt(gAct3.x4+3.92) + "]";
-  $("#ciTRes").textContent = "[" + fmt(gAct3.x16-tHalf) + " ; " + fmt(gAct3.x16+tHalf) + "]";
-  $("#ciTW").textContent = fmt(tHalf*2);
 
   const items = [
     { lab:"95 %, n=16", mid:gAct3.x16, half:1.96, col:"#126F80" },
     { lab:"90 %, n=16", mid:gAct3.x16, half:1.6449, col:"#4A4FA0" },
     { lab:"95 %, n=4", mid:gAct3.x4, half:3.92, col:"#C98D41" }
   ];
-  if(showT) items.push({ lab:"95 % t (s=" + fmt(gAct3.s16,1) + ")", mid:gAct3.x16, half:tHalf, col:"#2D7A4F" });
 
   const stepY = (H - m.t - m.b - 10) / items.length;
   items.forEach((it, i) => {
@@ -2781,7 +2752,6 @@ $("#btnDrawCI").addEventListener("click", () => {
   scheduleAutoSync("act3", 1500);
 });
 $("#ciShowMu").addEventListener("change", renderGroupCI);
-$("#ciShowT").addEventListener("change", renderGroupCI);
 $("#btnSendAct3Board").addEventListener("click", async () => {
   const msg = $("#act3BoardMsg");
   if(!gSel.value){ msg.textContent = "Elige tu grupo arriba primero."; msg.className="msg err"; gSel.focus(); return; }
@@ -2793,41 +2763,38 @@ $("#btnSendAct3Board").addEventListener("click", async () => {
 
 /* El baile de los intervalos y condiciones (3C) */
 const Z_CONF = { 90: 1.6449, 95: 1.96, 99: 2.5758 };
-const METHOD_LAB = { z_sigma:"z con σ conocida", z_s:"s con z (sin t)", t_s:"s con t de Student" };
-let dance = { deck:"A", method:"z_sigma", conf:95, n:16, last20:[], total:0, hits:0, history:[] };
+let dance = { deck:"A", conf:95, n:16, last20:[], total:0, hits:0, missLo:0, missHi:0, negLo:0, history:[] };
 
-function danceCrit(){
-  if(dance.method === "t_s") return T_CRIT_TWO[dance.n][dance.conf];
-  return Z_CONF[dance.conf];
-}
 function simDanceBatch(k, replaceDisplay, recordHistory){
   const isA = dance.deck === "A";
   const pop = isA ? MAZO_A : MAZO_C;
   const trueMu = mean(pop);
   const trueSd = sdPop(pop);
-  const crit = danceCrit();
+  const half = Z_CONF[dance.conf] * (trueSd / Math.sqrt(dance.n));
   const batch = [];
-  let bHits = 0;
   for(let i=0;i<k;i++){
     const vals = drawWithReplacement(pop, dance.n).map(x=>x.v);
     const m = mean(vals);
-    const useSd = dance.method === "z_sigma" ? trueSd : sdSample(vals);
-    const half = crit * (useSd / Math.sqrt(dance.n));
-    const hit = (m - half <= trueMu) && (m + half >= trueMu);
+    const lo = m - half, hi = m + half;
+    const hit = (lo <= trueMu) && (hi >= trueMu);
     dance.total++;
-    if(hit){ dance.hits++; bHits++; }
-    batch.push({ m, lo:m-half, hi:m+half, hit });
+    if(hit){ dance.hits++; }
+    else if(hi < trueMu){ dance.missLo++; }
+    else { dance.missHi++; }
+    if(!isA && lo < 0) dance.negLo++;
+    batch.push({ m, lo, hi, hit });
   }
   if(replaceDisplay) dance.last20 = batch.slice(-20);
   if(recordHistory){
     dance.history.unshift({
       pop: isA ? "Pesos (normal)" : "Tiempos (asimétrica)",
       n: dance.n,
-      method: METHOD_LAB[dance.method],
       conf: dance.conf + " %",
       total: dance.total,
       cov: (dance.hits / dance.total) * 100,
-      target: dance.conf
+      target: dance.conf,
+      mLoPct: (dance.missLo / dance.total) * 100,
+      mHiPct: (dance.missHi / dance.total) * 100
     });
     if(dance.history.length > 12) dance.history.length = 12;
   }
@@ -2852,6 +2819,11 @@ function renderDance(){
     el("text",{x:x(t),y:m.t-9,"text-anchor":"middle"},svg).textContent = t;
   });
 
+  if(!isA){
+    el("line",{x1:x(0),x2:x(0),y1:m.t,y2:H-m.b+4,stroke:"#B9514B","stroke-dasharray":"3 3","stroke-width":1.3,opacity:0.7},svg);
+    el("text",{x:x(0)-4,y:H-6,"text-anchor":"end",style:"fill:#B9514B;font-size:10.5px;font-weight:600"},svg).textContent = "0 min";
+  }
+
   const showMu = $("#danceShowMu").checked;
   if(showMu){
     el("line",{x1:x(trueMu),x2:x(trueMu),y1:m.t,y2:H-m.b+4,stroke:"#2D7A4F","stroke-dasharray":"5 3","stroke-width":2},svg);
@@ -2867,14 +2839,20 @@ function renderDance(){
 
   const lastHits = dance.last20.filter(i=>i.hit).length;
   const rate = dance.total ? (dance.hits / dance.total) * 100 : 0;
-  const nomHalf = danceCrit() * (trueSd / Math.sqrt(dance.n));
+  const mLoPct = dance.total ? (dance.missLo / dance.total) * 100 : 0;
+  const mHiPct = dance.total ? (dance.missHi / dance.total) * 100 : 0;
+  const negPct = dance.total ? (dance.negLo / dance.total) * 100 : 0;
+  const nomHalf = Z_CONF[dance.conf] * (trueSd / Math.sqrt(dance.n));
   const st = $("#danceStats"); clear(st);
   const addSt = (v,l,cls="") => { const d=document.createElement("div"); d.className="stat "+cls; d.innerHTML='<div class="v">'+v+'</div><div class="l">'+l+'</div>'; st.appendChild(d); };
-  addSt(dance.method === "z_sigma" ? "± " + fmt(nomHalf) + " " + unit : "variable (" + (dance.method==="t_s"?"t=":"z=") + fmt(danceCrit(),2) + ")", "Margen (" + dance.conf + " %, n=" + dance.n + ")");
+  addSt("± " + fmt(nomHalf) + " " + unit, "Margen (" + dance.conf + " %, n=" + dance.n + ")");
   addSt(showMu ? (lastHits + " de " + dance.last20.length) : "μ oculto", "Aciertos en pantalla");
   addSt(dance.total, "Intervalos acumulados");
-  const badCov = dance.total >= 100 && Math.abs(rate - dance.conf) >= 3;
-  addSt(dance.total && showMu ? fmt(rate,1) + " %" : "—", "Cobertura real acumulada", badCov ? "red-st" : (dance.total && showMu ? "ok-st" : "accent"));
+  const asymWarn = !isA && dance.total >= 100 && (Math.abs(mHiPct - mLoPct) >= 2.0 || negPct >= 15);
+  addSt(dance.total && showMu ? fmt(rate,1) + " %" : "—", "Cobertura real acumulada", (dance.total && showMu ? (Math.abs(rate - dance.conf) >= 3 ? "red-st" : "ok-st") : "accent"));
+  if(dance.total && showMu){
+    addSt(fmt(mLoPct,1) + " % / " + fmt(mHiPct,1) + " %", "Fallas (< μ / > μ)", asymWarn ? "red-st" : "");
+  }
 
   // Historial
   const hw = $("#danceHistWrap"), ht = $("#danceHistTable");
@@ -2882,49 +2860,45 @@ function renderDance(){
   $$("tr", ht).slice(1).forEach(r => r.remove());
   dance.history.forEach(h => {
     const tr = document.createElement("tr");
-    const ok = Math.abs(h.cov - h.target) < 2.5;
-    tr.innerHTML = "<td>" + h.pop + "</td><td class='c'>" + h.n + "</td><td>" + h.method + "</td><td class='c'>" + h.conf + "</td><td class='c'>" + h.total + "</td><td class='c'><span class='badge " + (ok ? "ok" : "red") + "'>" + fmt(h.cov,1) + " %</span></td>";
+    const asym = Math.abs(h.mHiPct - h.mLoPct) >= 2.0;
+    const ok = Math.abs(h.cov - h.target) < 2.5 && !asym;
+    tr.innerHTML = "<td>" + h.pop + "</td><td class='c'>" + h.n + "</td><td class='c'>" + h.conf + "</td><td class='c'>" + h.total + "</td><td class='c'><span class='badge " + (ok ? "ok" : "gold") + "'>" + fmt(h.cov,1) + " %</span></td><td class='c'>" + fmt(h.mLoPct,1) + " % / " + fmt(h.mHiPct,1) + " %</td>";
     ht.appendChild(tr);
   });
 
   const cap = $("#danceCaption");
-  cap.className = "artifact-caption" + (badCov ? " warn-cap" : "");
-  let cMsg = '<strong class="cap-tag">Caption · Cobertura y condiciones</strong>Conjunto <b>' + (isA ? "pesos de paquetes (normal)" : "tiempos entre detenciones (asimétrica)") + '</b>, <b>n = ' + dance.n + '</b>, método <b>' + METHOD_LAB[dance.method] + '</b> (' + dance.conf + ' %). ';
+  cap.className = "artifact-caption" + (asymWarn ? " warn-cap" : "");
+  let cMsg = '<strong class="cap-tag">Caption · Cobertura y forma de la población</strong>Conjunto <b>' + (isA ? "pesos de paquetes (normal)" : "tiempos entre detenciones (asimétrica)") + '</b>, <b>n = ' + dance.n + '</b>, confianza <b>' + dance.conf + ' %</b>. ';
   if(!showMu){
     cMsg += 'Con μ oculto no podemos distinguir cuáles intervalos aciertan y cuáles fallan: esa es exactamente la situación real al estimar un parámetro.';
-  } else if(dance.method === "z_s" && dance.n <= 16){
-    cMsg += 'Cobertura acumulada: <b>' + fmt(rate,1) + ' %</b>. Al estimar σ con s pero usar <b>z</b> en vez de <b>t de Student</b> con n pequeño, los intervalos quedan demasiado estrechos y fallan más de lo prometido.';
-  } else if(!isA && dance.n <= 16){
-    cMsg += 'Cobertura acumulada: <b>' + fmt(rate,1) + ' %</b>. En una población muy asimétrica con n pequeño, incluso usando <b>t</b> la cobertura cae por debajo del ' + dance.conf + ' %; prueben subir a <b>n = 40</b>.';
+  } else if(!isA && dance.n <= 5){
+    cMsg += 'Con población muy asimétrica y <b>n = ' + dance.n + '</b>, el intervalo simétrico falla casi siempre hacia un solo lado (<b>' + fmt(mLoPct,1) + ' %</b> por debajo vs. <b>' + fmt(mHiPct,1) + ' %</b> por encima de μ) y el <b>' + fmt(negPct,0) + ' %</b> cruza por debajo de 0 min. Prueben subir a <b>n = 40</b> para ver cómo el TCL equilibra las fallas.';
+  } else if(!isA){
+    cMsg += 'Con <b>n = ' + dance.n + '</b> en la población asimétrica, la cobertura acumulada es <b>' + fmt(rate,1) + ' %</b> y las fallas se equilibran (<b>' + fmt(mLoPct,1) + ' %</b> por debajo / <b>' + fmt(mHiPct,1) + ' %</b> por encima).';
   } else {
-    cMsg += 'En ' + dance.total + ' intervalos simulados, el <b>' + fmt(rate,1) + ' %</b> capturó μ = ' + fmt(trueMu,2) + ' ' + unit + ' (prometido: ' + dance.conf + ' %). Pulsa <b>+1000 y registrar</b> para comparar condiciones en la tabla inferior.';
+    cMsg += 'En ' + dance.total + ' intervalos simulados, el <b>' + fmt(rate,1) + ' %</b> capturó μ = ' + fmt(trueMu,2) + ' ' + unit + ' (prometido: ' + dance.conf + ' %) con fallas equilibradas a ambos lados. Pulsa <b>+1000 y registrar</b> para comparar condiciones en la tabla inferior.';
   }
   cap.innerHTML = cMsg;
 }
 
 $$("[data-dance-deck]").forEach(b => b.addEventListener("click", () => {
-  dance.deck = b.dataset.danceDeck; dance.total=0; dance.hits=0;
+  dance.deck = b.dataset.danceDeck; dance.total=0; dance.hits=0; dance.missLo=0; dance.missHi=0; dance.negLo=0;
   $$("[data-dance-deck]").forEach(x => x.classList.toggle("active", x === b));
   simDanceBatch(20, true, false);
 }));
-$$("[data-dance-method]").forEach(b => b.addEventListener("click", () => {
-  dance.method = b.dataset.danceMethod; dance.total=0; dance.hits=0;
-  $$("[data-dance-method]").forEach(x => x.classList.toggle("active", x === b));
-  simDanceBatch(20, true, false);
-}));
 $$("[data-dance-conf]").forEach(b => b.addEventListener("click", () => {
-  dance.conf = +b.dataset.danceConf; dance.total=0; dance.hits=0;
+  dance.conf = +b.dataset.danceConf; dance.total=0; dance.hits=0; dance.missLo=0; dance.missHi=0; dance.negLo=0;
   $$("[data-dance-conf]").forEach(x => x.classList.toggle("active", x === b));
   simDanceBatch(20, true, false);
 }));
 $$("[data-dance-n]").forEach(b => b.addEventListener("click", () => {
-  dance.n = +b.dataset.danceN; dance.total=0; dance.hits=0;
+  dance.n = +b.dataset.danceN; dance.total=0; dance.hits=0; dance.missLo=0; dance.missHi=0; dance.negLo=0;
   $$("[data-dance-n]").forEach(x => x.classList.toggle("active", x === b));
   simDanceBatch(20, true, false);
 }));
 $("#btnDance20").addEventListener("click", () => simDanceBatch(20, true, false));
 $("#btnDance1000").addEventListener("click", () => simDanceBatch(1000, true, true));
-$("#btnDanceReset").addEventListener("click", () => { dance.total=0; dance.hits=0; dance.last20=[]; dance.history=[]; renderDance(); });
+$("#btnDanceReset").addEventListener("click", () => { dance.total=0; dance.hits=0; dance.missLo=0; dance.missHi=0; dance.negLo=0; dance.last20=[]; dance.history=[]; renderDance(); });
 $("#danceShowMu").addEventListener("change", renderDance);
 
 /* ==================== 10. ARTEFACTO 4: PRUEBA DE HIPÓTESIS Y ERRORES TIPO I / II ==================== */
@@ -3232,37 +3206,35 @@ $("#btnSimHT100").addEventListener("click", () => {
 });
 $("#btnSimHTReset").addEventListener("click", () => { htLab.sim={e1:0,ok0:0,pow:0,e2:0}; renderHTLab(); });
 
-/* Artefacto 4C: Estrés de condiciones (2000 pruebas, α declarado = 5 %) */
-let htcState = { real:"H0", deck:"A", n:16, method:"z_sigma", history:[] };
+/* Artefacto 4C: Estrés de condiciones (2000 pruebas normales, α declarado = 5 %) */
+let htcState = { real:"H0", deck:"A", n:16, history:[] };
 
 function runHTCondSim(){
   const isA = htcState.deck === "A";
   const pop = isA ? MAZO_A : MAZO_C;
   const mu0 = mean(pop);
   const sig = sdPop(pop);
-  const shift = htcState.real === "H1" ? -0.75 * sig : 0; // -3 g en Mazo A (μ=197)
-  const crit = htcState.method === "t_s" ? -T_CRIT_ONE_05[htcState.n] : -1.6449;
+  const shift = htcState.real === "H1" ? -0.75 * sig : 0; // -3 g en pesos (μ=197)
+  const crit = -1.6449;
   const N = 2000;
   let rej = 0;
   for(let i=0;i<N;i++){
     const vals = drawWithReplacement(pop, htcState.n).map(x => x.v + shift);
     const m = mean(vals);
-    const s = htcState.method === "z_sigma" ? sig : sdSample(vals);
-    if(s === 0) continue;
-    const stat = (m - mu0) / (s / Math.sqrt(htcState.n));
-    if(stat < crit) rej++;
+    const zStat = (m - mu0) / (sig / Math.sqrt(htcState.n));
+    if(zStat < crit) rej++;
   }
   const pct = (rej / N) * 100;
   const isH0 = htcState.real === "H0";
+  const badH0 = isH0 && Math.abs(pct - 5) > 1.5;
   const lectura = isH0
-    ? (Math.abs(pct - 5) <= 1.5 ? "Cumple α ≈ 5 %" : (pct > 6.5 ? "Infla error tipo I (> 5 %)" : "Conservadora (< 5 %)"))
+    ? (!badH0 ? "Cumple α ≈ 5 %" : (pct > 6.5 ? "Infla error tipo I (> 5 %)" : "Distorsionada por asimetría (< 5 %)"))
     : ("Potencia " + fmt(pct,1) + " % · β = " + fmt(100-pct,1) + " %");
 
   htcState.history.unshift({
     real: isH0 ? "H₀ verdadera" : "H₀ falsa (−0,75σ)",
     pop: isA ? "Pesos (normal)" : "Tiempos (asimétrica)",
     n: htcState.n,
-    method: METHOD_LAB[htcState.method],
     pct, isH0, lectura
   });
   if(htcState.history.length > 12) htcState.history.length = 12;
@@ -3271,7 +3243,7 @@ function runHTCondSim(){
   const addSt = (v,l,cls="") => { const d=document.createElement("div"); d.className="stat "+cls; d.innerHTML='<div class="v">'+v+'</div><div class="l">'+l+'</div>'; st.appendChild(d); };
   addSt(rej + " / " + N, "Rechazos de H₀");
   if(isH0){
-    addSt(fmt(pct,1) + " %", "Error tipo I real (α real)", pct > 6.5 ? "red-st" : "ok-st");
+    addSt(fmt(pct,1) + " %", "Error tipo I real (α real)", badH0 ? "red-st" : "ok-st");
     addSt("5,0 %", "α declarado (meta)");
   } else {
     addSt(fmt(pct,1) + " %", "Potencia (detectó la falla)", "ok-st");
@@ -3284,22 +3256,21 @@ function runHTCondSim(){
   htcState.history.forEach(h => {
     const tr = document.createElement("tr");
     const bad = h.isH0 && Math.abs(h.pct - 5) > 1.5;
-    tr.innerHTML = "<td>" + h.real + "</td><td>" + h.pop + "</td><td class='c'>" + h.n + "</td><td>" + h.method + "</td><td class='c'><span class='badge " + (bad ? "red" : (h.isH0 ? "ok" : "teal")) + "'>" + fmt(h.pct,1) + " %</span></td><td>" + h.lectura + "</td>";
+    tr.innerHTML = "<td>" + h.real + "</td><td>" + h.pop + "</td><td class='c'>" + h.n + "</td><td class='c'><span class='badge " + (bad ? "red" : (h.isH0 ? "ok" : "teal")) + "'>" + fmt(h.pct,1) + " %</span></td><td>" + h.lectura + "</td>";
     ht.appendChild(tr);
   });
 
   const cap = $("#htcCaption");
-  cap.className = "artifact-caption" + (isH0 && pct > 6.5 ? " warn-cap" : "");
+  cap.className = "artifact-caption" + (badH0 ? " warn-cap" : "");
   cap.innerHTML = '<strong class="cap-tag">Caption · Resultado de 2000 pruebas</strong>' +
     (isH0
-      ? 'Con H₀ verdadera (' + (isA ? "pesos normal" : "tiempos asimétrica") + ', n = ' + htcState.n + ', ' + METHOD_LAB[htcState.method] + '), la prueba rechazó H₀ en el <b>' + fmt(pct,1) + ' %</b> de las muestras. ' + (pct > 6.5 ? '¡El error tipo I real supera claramente el 5 % declarado porque se incumplió una condición!' : 'El α real coincide con el 5 % declarado porque las condiciones se cumplen.')
+      ? 'Con H₀ verdadera (' + (isA ? "pesos normal" : "tiempos asimétrica") + ', n = ' + htcState.n + '), la prueba normal rechazó H₀ en el <b>' + fmt(pct,1) + ' %</b> de las muestras. ' + (badH0 ? 'El error tipo I real se aleja del 5 % declarado porque la distribución de x̄ sigue siendo asimétrica con n pequeño; prueben subir a n = 40.' : 'El α real coincide con el 5 % declarado porque la distribución de x̄ es aproximadamente normal.')
       : 'Con H₀ falsa (media desplazada −0,75σ, equivalente a μ = 197 g en los paquetes), la prueba detectó la falla el <b>' + fmt(pct,1) + ' %</b> de las veces (error tipo II β = <b>' + fmt(100-pct,1) + ' %</b>).');
 }
 
 $$("[data-htc-real]").forEach(b => b.addEventListener("click", () => { htcState.real = b.dataset.htcReal; $$("[data-htc-real]").forEach(x => x.classList.toggle("active", x === b)); }));
 $$("[data-htc-deck]").forEach(b => b.addEventListener("click", () => { htcState.deck = b.dataset.htcDeck; $$("[data-htc-deck]").forEach(x => x.classList.toggle("active", x === b)); }));
 $$("[data-htc-n]").forEach(b => b.addEventListener("click", () => { htcState.n = +b.dataset.htcN; $$("[data-htc-n]").forEach(x => x.classList.toggle("active", x === b)); }));
-$$("[data-htc-method]").forEach(b => b.addEventListener("click", () => { htcState.method = b.dataset.htcMethod; $$("[data-htc-method]").forEach(x => x.classList.toggle("active", x === b)); }));
 $("#btnRunHTC").addEventListener("click", runHTCondSim);
 $("#btnClearHTC").addEventListener("click", () => { htcState.history=[]; $("#htcHistWrap").style.display="none"; clear($("#htcStats")); });
 
@@ -3309,37 +3280,37 @@ const COND_CASES = [
     title:"Caso 1 · Traslado al liceo",
     text:"El centro de alumnos encuesta a los 40 primeros estudiantes que llegan al patio a las 7:45 para estimar el tiempo promedio de traslado de todo el establecimiento.",
     correct:"no",
-    why:"No se cumplen las condiciones: falla la muestra aleatoria (muestra por conveniencia). Quienes llegan más temprano suelen vivir más cerca o tener rutinas distintas; ninguna fórmula (ni z ni t) corrige el sesgo de selección."
+    why:"No se cumplen las condiciones: falla la muestra aleatoria (muestra por conveniencia). Quienes llegan más temprano suelen vivir más cerca o tener rutinas distintas; ninguna fórmula corrige el sesgo de selección."
   },
   {
-    title:"Caso 2 · Control de calidad con σ histórica",
-    text:"Una fábrica sabe por años de operación que los pesos de sus paquetes son normales con σ = 4 g. Toma una muestra aleatoria de 16 paquetes con reposición para probar si μ < 200 g.",
-    correct:"z",
-    why:"Corresponde z con σ conocida: muestra aleatoria e independiente, población normal y σ conocida."
+    title:"Caso 2 · Control de calidad de galletas",
+    text:"Una fábrica sabe por registros históricos que los pesos de sus paquetes siguen una distribución normal con σ = 4 g. Toma una muestra aleatoria de 16 paquetes con reposición para probar si μ < 200 g.",
+    correct:"si",
+    why:"Sí se cumplen las condiciones: muestra aleatoria con observaciones independientes y población aproximadamente normal."
   },
   {
     title:"Caso 3 · Estaturas en 4.º medio",
-    text:"Se eligen al azar 12 estudiantes de una generación grande de enseñanza media para estimar la estatura media. Los datos son simétricos y sin atípicos; solo se dispone de s.",
-    correct:"t",
-    why:"Corresponde t de Student: muestra aleatoria e independiente, población razonablemente normal y σ desconocida (se estima con s)."
+    text:"Se eligen al azar 12 estudiantes de una generación grande de enseñanza media (menos del 10 %) para estimar la estatura media. La distribución de estaturas es simétrica, con forma de campana y sin valores atípicos.",
+    correct:"si",
+    why:"Sí se cumplen las condiciones: muestra aleatoria, independencia razonable (< 10 % de la población) y población aproximadamente normal, por lo que x̄ también es normal incluso con n = 12."
   },
   {
     title:"Caso 4 · Tiempos entre detenciones con muestra pequeña",
-    text:"Se registran al azar 6 tiempos entre detenciones breves de una línea de envasado. La distribución es fuertemente asimétrica a la derecha y σ es desconocida.",
+    text:"Se registran al azar 6 tiempos entre detenciones breves de una línea de envasado. La distribución poblacional es fuertemente asimétrica a la derecha.",
     correct:"no",
-    why:"No se cumplen las condiciones: población fuertemente asimétrica con n = 6 demasiado pequeño para el TCL. Como vieron en los artefactos 3C y 4C, ni la t garantiza el 95 % ni el α = 5 %."
+    why:"No se cumplen las condiciones: con una población fuertemente asimétrica, n = 6 es demasiado pequeño para que el Teorema Central del Límite vuelva normal a x̄. Como vieron en los artefactos 3C y 4C, el modelo normal se distorsiona."
   },
   {
     title:"Caso 5 · Gasto semanal de familias",
-    text:"Se seleccionan al azar 50 familias de una comuna de 15 000 hogares (menos del 10 %) para estimar el gasto semanal promedio en transporte. Los datos son moderadamente asimétricos y se usa s.",
-    correct:"t",
-    why:"Corresponde t de Student: muestra aleatoria, independencia razonable (< 10 % de la población), n = 50 suficientemente grande para que x̄ sea aproximadamente normal (TCL) y σ desconocida."
+    text:"Se seleccionan al azar 50 familias de una comuna de 15 000 hogares (menos del 10 %) para estimar el gasto semanal promedio en transporte. Los datos poblacionales son moderadamente asimétricos.",
+    correct:"si",
+    why:"Sí se cumplen las condiciones: muestra aleatoria, independencia razonable (< 10 % de la población) y n = 50 es suficientemente grande para que la distribución de x̄ sea aproximadamente normal (TCL)."
   },
   {
     title:"Caso 6 · Horas de estudio en la región",
     text:"Para estimar el promedio regional de horas de estudio, se eligen 3 cursos completos de un mismo colegio (90 estudiantes) y se calcula un IC tratando los 90 datos como una muestra aleatoria simple.",
     correct:"no",
-    why:"No se cumplen las condiciones: falla la independencia y la aleatoriedad simple (muestreo por conglomerados dentro de un solo colegio; compañeros de curso comparten profesores, evaluaciones y contexto)."
+    why:"No se cumplen las condiciones: falla la aleatoriedad simple y la independencia (muestreo por conglomerados dentro de un solo colegio; compañeros de curso comparten profesores, evaluaciones y contexto)."
   }
 ];
 
@@ -3348,8 +3319,7 @@ function renderCondCases(){
   if(!box) return;
   clear(box);
   const opts = [
-    { v:"z", lab:"z con σ conocida" },
-    { v:"t", lab:"t de Student (con s)" },
+    { v:"si", lab:"Sí, se cumplen las condiciones" },
     { v:"no", lab:"No se cumplen las condiciones" }
   ];
   COND_CASES.forEach((c, idx) => {

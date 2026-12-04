@@ -8,12 +8,12 @@ Una vez subido a `main`, comparte este enlace al inicio de la sesión:
 *(Si quieres abrir una sala distinta a `CLASE8`, agrega `?sala=OTROCODIGO` al final del enlace).*
 
 ## 2. Qué incluye la plataforma
-- **Cinco actividades interactivas con los 3 mazos exactos de 100 tarjetas** del material impreso (`mazo ●` μ=200, `mazo ■` μ=197 y `mazo ▲` tiempos de espera), integrando el análisis de **condiciones de validez** (aleatoriedad, independencia, normalidad de x̄, `z` vs. `t` de Student):
-  1. **Modelo normal:** histograma de densidad vs. frecuencia, ancho 2 vs. 4, curva normal e intervalo libre «Entre a y b».
-  2. **Promedio muestral:** bolsa virtual del grupo + simulador con indicador de asimetría (TCL con `n = 2, 5, 16, 40`).
-  3. **Intervalos de confianza:** diagnóstico V/F Inicio vs. Final (Hoekstra et al.), 3 intervalos del grupo + «El baile de los intervalos» con historial de cobertura real (`●` vs. `▲`, `z` con `σ`, `s` con `z`, `s` con `t`).
-  4. **Pruebas de hipótesis y errores:** bolsa secreta equilibrada por grupo (Ronda 1 `n=16` y Ronda 2 `n=9`), laboratorio visual `α`/`β`/potencia y simulador de 2000 pruebas para verificar cuándo el `α = 5 %` declarado deja de ser real.
-  5. **Condiciones y cierre:** diagnóstico interactivo de 6 casos escolares, tabla resumen de las 4 condiciones, principios didácticos y ticket de salida individual.
+- **Cinco actividades interactivas en el contexto único de la fábrica de galletas** (pesos de paquetes de la máquina normal μ=200 g, segunda máquina μ=197 g y tiempos entre detenciones breves de la máquina de envasado con fuerte asimetría), integrando el análisis de **condiciones de validez del modelo normal** (aleatoriedad, independencia y normalidad de x̄ según asimetría y tamaño de muestra `n`):
+  1. **Modelo normal:** histograma de densidad vs. frecuencia, ancho 2 g vs. 4 g, curva normal e intervalo libre «Entre a y b».
+  2. **Promedio muestral:** muestreo del grupo + simulador de dos paneles alineados (población + distribución muestral de x̄ con indicador de asimetría y control deslizante `n = 1..50`).
+  3. **Intervalos de confianza:** diagnóstico V/F Inicio vs. Final (Hoekstra et al.), 3 intervalos del grupo + «El baile de los intervalos» con historial de cobertura y simetría de fallas (normal vs. asimétrica y efecto de `n`).
+  4. **Pruebas de hipótesis y errores:** máquina secreta equilibrada por grupo (Ronda 1 `n=16` y Ronda 2 `n=9`), laboratorio visual `α`/`β`/potencia y simulador de 2000 pruebas normales para ver cómo la asimetría con `n` pequeño distorsiona `α = 5 %` y cómo `n = 40` lo recupera.
+  5. **Condiciones y cierre:** diagnóstico interactivo de 6 casos escolares («Sí se cumplen» vs. «No se cumplen»), tabla resumen de las 3 condiciones, principios didácticos y ticket de salida individual.
 - **Captions dinámicos al pie de cada artefacto/gráfico** y **cápsulas consultables** dentro de cada tema (idea central, investigación didáctica, errores frecuentes con pregunta docente, guía de gestión en aula y cierre).
 - **Muro y discusión en vivo (`#muro`)** con cuatro vistas:
   1. **Por pregunta (y comentarios):** cada respuesta de grupo tiene un hilo de comentarios en vivo para discutir y contra-argumentar entre grupos.
