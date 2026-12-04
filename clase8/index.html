@@ -562,10 +562,46 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
     </div>
   </div>
 
-  <!-- Artefacto 2A: Extracción del grupo -->
+  <!-- Artefacto 2A: Simulador de la distribución de promedios muestrales (modelo visual población vs x̄) -->
   <div class="card">
-    <h3 style="margin-top:0">Artefacto 2A · Muestreo aleatorio del grupo (con reposición)</h3>
-    <p class="msg">Tomen las muestras de su grupo desde la línea de envasado. Al calcular los promedios, podrán enviarlos a la <b>Pizarra compartida</b> del Muro para compararlos con todo el curso.</p>
+    <h3 style="margin-top:0">Artefacto 2A · Simulador de la distribución de los promedios muestrales (x̄)</h3>
+    <div class="ctrl-row">
+      <div class="seg" role="group" aria-label="Población a simular">
+        <button type="button" class="active" data-a2-simdeck="A">Pesos de paquetes (normal)</button>
+        <button type="button" data-a2-simdeck="C">Tiempos entre detenciones (asimétrica)</button>
+      </div>
+      <div class="seg" role="group" aria-label="Tamaños de muestra rápidos">
+        <button type="button" data-a2-n="2">n = 2</button>
+        <button type="button" class="active" data-a2-n="4">n = 4</button>
+        <button type="button" data-a2-n="5">n = 5</button>
+        <button type="button" data-a2-n="16">n = 16</button>
+        <button type="button" data-a2-n="40">n = 40</button>
+      </div>
+    </div>
+    <div class="slider" style="max-width:460px">
+      <label for="a2NSlider">Tamaño de muestra (n)</label>
+      <input id="a2NSlider" type="range" min="1" max="50" step="1" value="4">
+      <output id="a2NOut">n = 4</output>
+    </div>
+    <div class="ctrl-row">
+      <button type="button" class="small" data-a2-add="1">+1 muestra</button>
+      <button type="button" class="small" data-a2-add="10">+10</button>
+      <button type="button" class="small" data-a2-add="100">+100</button>
+      <button type="button" class="small" data-a2-add="1000">+1000 muestras</button>
+      <button type="button" class="small ghost" id="a2SimReset">Reiniciar a 0</button>
+      <button type="button" class="small ghost" id="a2SimCopy">Copiar resultado</button>
+      <span class="msg" id="a2SimCopyMsg"></span>
+    </div>
+    <svg id="a2SimChart" class="chart" viewBox="0 0 820 390" role="img" aria-label="Comparación visual entre la distribución de la población arriba y la distribución de los promedios muestrales abajo"></svg>
+    <div class="legend" id="a2SimLegend"></div>
+    <div class="stats" id="a2SimStats"></div>
+    <div class="artifact-caption" id="a2SimCaption"></div>
+  </div>
+
+  <!-- Artefacto 2B: Muestra del grupo para la Pizarra compartida -->
+  <div class="card">
+    <h3 style="margin-top:0">Artefacto 2B · Muestras de su grupo para la Pizarra compartida del curso</h3>
+    <p class="msg">Tomen una muestra concreta de su grupo (n = 4 y n = 16 paquetes, y n = 16 tiempos entre detenciones) y envíen sus promedios a la <b>Pizarra del curso</b> del Muro para ver la nube colectiva de todos los grupos.</p>
     <div class="grid3">
       <div class="card" style="margin:0;background:#fbfcfd">
         <h4 style="margin:0 0 6px">Muestra de 4 paquetes (g)</h4>
@@ -600,31 +636,6 @@ ol.refs li{margin:.32em 0;font-size:.86rem}
       <strong class="cap-tag">Caption · Muestra del grupo</strong>
       Tomen sus muestras de n = 4 y n = 16 paquetes y de n = 16 tiempos entre detenciones. Observen que el muestreo es <b>con reposición</b>, garantizando observaciones independientes entre sí.
     </div>
-  </div>
-
-  <!-- Artefacto 2B: Simulador de miles de muestras -->
-  <div class="card">
-    <h3 style="margin-top:0">Artefacto 2B · Simulador de distribución muestral de x̄ (miles de muestras)</h3>
-    <div class="ctrl-row">
-      <div class="seg" role="group" aria-label="Población a simular">
-        <button type="button" class="active" data-a2-simdeck="A">Pesos de paquetes (n = 4 vs. n = 16)</button>
-        <button type="button" data-a2-simdeck="C">Tiempos entre detenciones (TCL)</button>
-      </div>
-      <div id="a2CSizeWrap" style="display:none" class="seg" role="group" aria-label="Tamaño de muestra para tiempos entre detenciones">
-        <button type="button" data-a2-cn="2">n = 2</button>
-        <button type="button" data-a2-cn="5">n = 5</button>
-        <button type="button" class="active" data-a2-cn="16">n = 16</button>
-        <button type="button" data-a2-cn="40">n = 40</button>
-      </div>
-      <button type="button" class="small" data-a2-add="25">+25 muestras (1 curso)</button>
-      <button type="button" class="small" data-a2-add="200">+200 muestras</button>
-      <button type="button" class="small" data-a2-add="1000">+1000 muestras</button>
-      <button type="button" class="small ghost" id="a2SimReset">Reiniciar</button>
-    </div>
-    <svg id="a2SimChart" class="chart" viewBox="0 0 820 300" role="img" aria-label="Distribución simulada de promedios muestrales"></svg>
-    <div class="legend" id="a2SimLegend"></div>
-    <div class="stats" id="a2SimStats"></div>
-    <div class="artifact-caption" id="a2SimCaption"></div>
   </div>
 
   <!-- Preguntas Actividad 2 -->
@@ -2428,163 +2439,212 @@ function updateA2GroupCaption(){
   const parts = [];
   if(gAct2.a4 !== null) parts.push("con n = 4 obtuvieron <b>x̄₄ = " + fmt(gAct2.a4) + " g</b> (error de " + fmt(gAct2.a4-200) + " g)");
   if(gAct2.a16 !== null) parts.push("con n = 16 obtuvieron <b>x̄₁₆ = " + fmt(gAct2.a16) + " g</b> (error de " + fmt(gAct2.a16-200) + " g)");
-  if(gAct2.c16 !== null) parts.push("en tiempos de espera obtuvieron <b>x̄▲ = " + fmt(gAct2.c16) + " min</b>");
+  if(gAct2.c16 !== null) parts.push("en tiempos entre detenciones obtuvieron <b>x̄ = " + fmt(gAct2.c16) + " min</b>");
   if(!parts.length) return;
   $("#a2GroupCaption").innerHTML = '<strong class="cap-tag">Caption · Estimación puntual del grupo</strong>Resultados actuales: ' + parts.join("; ") + '. Noten que casi nunca da exactamente 200,00 g: una estimación que no coincide con μ no es «mala», sino una realización de la variable aleatoria X̄.';
 }
 $("#btnSendAct2Board").addEventListener("click", async () => {
   const msg = $("#act2BoardMsg");
   if(!gSel.value){ msg.textContent = "Elige tu grupo arriba primero."; msg.className="msg err"; gSel.focus(); return; }
-  if(gAct2.a4 === null && gAct2.a16 === null && gAct2.c16 === null){ msg.textContent = "Extrae al menos una muestra antes de enviar."; msg.className="msg err"; return; }
+  if(gAct2.a4 === null && gAct2.a16 === null && gAct2.c16 === null){ msg.textContent = "Toma al menos una muestra antes de enviar."; msg.className="msg err"; return; }
   const ok = await syncActivity("act2", false, true);
   msg.textContent = ok ? "Promedios enviados a la Pizarra del curso en vivo." : "Guardado localmente (sin nube).";
   msg.className = "msg " + (ok ? "ok" : "err");
 });
 
-/* Simulador 2B */
-let a2Sim = { deck:"A", cn:16, meansA4:[], meansA16:[], meansC:{2:[],5:[],16:[],40:[]} };
+/* Simulador 2A: Distribución de la población arriba + Distribución de x̄ abajo (misma escala X) */
+let a2Sim = { deck:"A", n:4, means:[], lastSample:[], lastMean:null };
+
 function addA2Samples(k){
-  if(a2Sim.deck === "A"){
-    for(let i=0;i<k;i++){
-      a2Sim.meansA4.push(mean(drawWithReplacement(MAZO_A, 4).map(x=>x.v)));
-      a2Sim.meansA16.push(mean(drawWithReplacement(MAZO_A, 16).map(x=>x.v)));
-    }
-  } else {
-    const n = a2Sim.cn;
-    for(let i=0;i<k;i++){
-      a2Sim.meansC[n].push(mean(drawWithReplacement(MAZO_C, n).map(x=>x.v)));
-    }
+  const pop = a2Sim.deck === "A" ? MAZO_A : MAZO_C;
+  for(let i=0;i<k;i++){
+    const s = drawWithReplacement(pop, a2Sim.n).map(x=>x.v);
+    const m = mean(s);
+    a2Sim.means.push(m);
+    if(i === k - 1){ a2Sim.lastSample = s; a2Sim.lastMean = m; }
   }
   renderA2Sim();
 }
 
+function setA2N(newN, autoRefill){
+  a2Sim.n = Math.max(1, Math.min(50, Math.round(newN)));
+  $("#a2NSlider").value = a2Sim.n;
+  $("#a2NOut").textContent = "n = " + a2Sim.n;
+  $$("[data-a2-n]").forEach(x => x.classList.toggle("active", +x.dataset.a2N === a2Sim.n));
+  const prevCount = a2Sim.means.length;
+  a2Sim.means = []; a2Sim.lastSample = []; a2Sim.lastMean = null;
+  if(autoRefill && prevCount > 0){
+    addA2Samples(Math.min(1000, prevCount));
+  } else {
+    renderA2Sim();
+  }
+}
+
 function renderA2Sim(){
+  const isA = a2Sim.deck === "A";
+  const pop = isA ? MAZO_A : MAZO_C;
+  const mu = mean(pop), sig = sdPop(pop);
+  const n = a2Sim.n;
+  const sdT = sig / Math.sqrt(n);
+  const unit = isA ? "g" : "min";
+  const xMin = isA ? 188 : 0;
+  const xMax = isA ? 212 : 24;
+
   const svg = $("#a2SimChart"); clear(svg);
-  const W=820, H=300, m={l:52,r:20,t:20,b:40}, iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const W=820, H=390, m={l:54,r:22,t:24,b:38}, iw=W-m.l-m.r;
+  const x = v => m.l + ((v - xMin) / (xMax - xMin)) * iw;
+
+  // --- ZONA SUPERIOR: Población + última muestra ---
+  const topY0 = 24, topH = 102, topBase = topY0 + topH;
+  el("text",{x:m.l,y:15,style:"font-weight:700;fill:#152A43;font-size:11.5px"},svg).textContent = "1. Población (" + (isA ? "100 pesos de paquetes" : "100 tiempos entre detenciones") + ") y última muestra extraída (n = " + n + ")";
+
+  const popBinW = isA ? 1.5 : 1.5;
+  const popBins = [];
+  for(let lo=xMin; lo<xMax; lo+=popBinW){
+    const hi = lo + popBinW;
+    const c = pop.filter(v => v >= lo && (hi >= xMax ? v <= hi : v < hi)).length;
+    popBins.push({ lo, hi, mid:(lo+hi)/2, dens:(c/pop.length)/popBinW });
+  }
+  const popMaxD = Math.max(...popBins.map(b=>b.dens), 0.05) * 1.18;
+  const yTop = d => topBase - (d / popMaxD) * topH;
+
+  popBins.forEach(b => {
+    if(b.dens > 0){
+      el("rect",{x:x(b.lo),y:yTop(b.dens),width:Math.max(1,x(b.hi)-x(b.lo)),height:Math.max(0,topBase-yTop(b.dens)),fill:"#e3e8ec",stroke:"#fff","stroke-width":0.9},svg);
+    }
+  });
+  // Polígono gris punteado de la forma de la población
+  const popPolyPts = popBins.map(b => x(b.mid).toFixed(1) + "," + yTop(b.dens).toFixed(1));
+  el("polyline",{points:popPolyPts.join(" "),fill:"none",stroke:"#7b8a99","stroke-width":1.8,"stroke-dasharray":"4 3"},svg);
+
+  // Puntos de la última muestra sobre el eje de la población
+  if(a2Sim.lastSample.length){
+    a2Sim.lastSample.forEach((v, idx) => {
+      const cx = x(Math.max(xMin, Math.min(xMax, v)));
+      const cy = topBase - 5 - (idx % 3) * 5;
+      el("circle",{cx,cy,r:3.4,fill:isA ? "#126F80" : "#C98D41",stroke:"#fff","stroke-width":0.9,opacity:"0.9"},svg);
+    });
+    const mx = x(Math.max(xMin, Math.min(xMax, a2Sim.lastMean)));
+    el("polygon",{points:(mx-6)+","+(topBase+1)+" "+(mx+6)+","+(topBase+1)+" "+mx+","+(topBase+10),fill:"#B9514B"},svg);
+    el("text",{x:mx+9,y:topBase+10,style:"fill:#B9514B;font-weight:700;font-size:10px"},svg).textContent = "último x̄ = " + fmt(a2Sim.lastMean);
+  }
+  el("line",{x1:m.l,x2:W-m.r,y1:topBase,y2:topBase,stroke:"#8a99a8"},svg);
+
+  // --- ZONA INFERIOR: Distribución de los promedios muestrales x̄ ---
+  const botY0 = 168, botH = 180, botBase = botY0 + botH;
+  el("text",{x:m.l,y:156,style:"font-weight:700;fill:#152A43;font-size:11.5px"},svg).textContent = "2. Distribución de los promedios muestrales x̄ (" + a2Sim.means.length + " muestras de tamaño n = " + n + ")";
+
+  const arr = a2Sim.means;
+  const binW = isA ? Math.max(0.22, Math.min(1.2, sdT * 0.38)) : Math.max(0.22, Math.min(1.2, sdT * 0.4));
+  const mBins = [];
+  for(let lo=xMin; lo<xMax; lo+=binW){
+    const hi = lo + binW;
+    const c = arr.filter(v => v >= lo && v < hi).length;
+    mBins.push({ lo, hi, dens: arr.length ? (c/arr.length)/binW : 0 });
+  }
+  const peakNorm = normalPdf(mu, mu, sdT);
+  const botMaxD = Math.max(peakNorm, ...mBins.map(b=>b.dens), popMaxD * 0.6) * 1.15;
+  const yBot = d => botBase - (Math.min(botMaxD, d) / botMaxD) * botH;
+
+  for(let k=0;k<=4;k++){
+    const yv = (botMaxD * k) / 4;
+    el("line",{x1:m.l,x2:W-m.r,y1:yBot(yv),y2:yBot(yv),stroke:"#eceae2"},svg);
+    el("text",{x:m.l-7,y:yBot(yv)+4,"text-anchor":"end"},svg).textContent = fmt(yv,2);
+  }
+
+  // Histograma de promedios x̄
+  const barCol = isA ? "rgba(18,111,128,0.48)" : "rgba(201,141,65,0.55)";
+  const barBorder = isA ? "#0f5c6b" : "#b37425";
+  mBins.forEach(b => {
+    if(b.dens > 0){
+      el("rect",{x:x(b.lo),y:yBot(b.dens),width:Math.max(1.2,x(b.hi)-x(b.lo)),height:Math.max(0,botBase-yBot(b.dens)),fill:barCol,stroke:"#fff","stroke-width":0.7},svg);
+    }
+  });
+
+  // Silueta gris punteada de la población en el panel inferior (misma escala de densidad)
+  const popRefPts = popBins.map(b => x(b.mid).toFixed(1) + "," + yBot(b.dens).toFixed(1));
+  el("polyline",{points:popRefPts.join(" "),fill:"none",stroke:"#7b8a99","stroke-width":1.8,"stroke-dasharray":"5 4"},svg);
+
+  // Curva azul del modelo normal N(μ, σ/√n)
+  const normPts = [];
+  for(let i=0;i<=220;i++){
+    const xv = xMin + (xMax - xMin) * (i / 220);
+    normPts.push(x(xv).toFixed(1) + "," + yBot(normalPdf(xv, mu, sdT)).toFixed(1));
+  }
+  el("polyline",{points:normPts.join(" "),fill:"none",stroke:"#1f5f8b","stroke-width":2.4},svg);
+
+  // Línea vertical verde de μ a través de ambos paneles
+  el("line",{x1:x(mu),x2:x(mu),y1:topY0,y2:botBase,stroke:"#2D7A4F","stroke-dasharray":"4 3","stroke-width":1.5},svg);
+  el("text",{x:x(mu)+5,y:topY0+12,style:"fill:#2D7A4F;font-weight:700;font-size:10.5px"},svg).textContent = "μ = " + fmt(mu,1) + " " + unit;
+
+  if(!arr.length){
+    el("text",{x:m.l+iw/2,y:botY0+botH/2,"text-anchor":"middle",style:"fill:#647687;font-size:12px"},svg).textContent = "Pulsa «+1 muestra», «+100» o «+1000 muestras» para construir la distribución de x̄";
+  }
+
+  // Eje X compartido
+  el("line",{x1:m.l,x2:W-m.r,y1:botBase,y2:botBase,stroke:"#516278"},svg);
+  const ticks = isA ? [188,190,192,194,196,198,200,202,204,206,208,210,212] : [0,2,4,6,8,10,12,14,16,18,20,22,24];
+  ticks.forEach(t => {
+    el("line",{x1:x(t),x2:x(t),y1:botBase,y2:botBase+5,stroke:"#516278"},svg);
+    el("text",{x:x(t),y:botBase+18,"text-anchor":"middle"},svg).textContent = t;
+  });
+  el("text",{x:m.l+iw/2,y:H-4,"text-anchor":"middle",style:"font-weight:600"},svg).textContent = isA ? "Peso (gramos) — misma escala para población y promedios x̄" : "Tiempo entre detenciones (minutos) — misma escala para población y promedios x̄";
+  const ty = el("text",{x:15,y:botY0+botH/2,"text-anchor":"middle",transform:"rotate(-90 15 "+(botY0+botH/2)+")",style:"font-weight:600"},svg);
+  ty.textContent = "Densidad";
+
+  // Leyenda
+  $("#a2SimLegend").innerHTML =
+    '<span><i style="background:' + barBorder + '"></i>Histograma de promedios x̄ (n = ' + n + ')</span>' +
+    '<span><i style="background:#7b8a99"></i>Línea gris punteada: forma de la población</span>' +
+    '<span><i style="background:#1f5f8b"></i>Curva azul: modelo normal N(' + fmt(mu,1) + '; ' + fmt(sdT) + ')</span>' +
+    '<span><i style="background:#2D7A4F"></i>Media poblacional μ</span>';
+
+  // Estadísticos
   const stBox = $("#a2SimStats"); clear(stBox);
   const addSt = (v,l,cls="") => { const d=document.createElement("div"); d.className="stat "+cls; d.innerHTML='<div class="v">'+v+'</div><div class="l">'+l+'</div>'; stBox.appendChild(d); };
+  const popSkew = skewness(pop);
+  const obsSkew = arr.length >= 10 ? skewness(arr) : NaN;
+  addSt(arr.length, "Muestras simuladas");
+  addSt(a2Sim.lastMean !== null ? fmt(a2Sim.lastMean) + " " + unit : "—", "Último promedio x̄");
+  addSt(arr.length ? fmt(mean(arr)) + " " + unit : "—", "Media de los x̄ (μ = " + fmt(mu,1) + ")");
+  addSt(arr.length > 1 ? fmt(sdSample(arr)) + " " + unit : "—", "DE observada de x̄", "gold-st");
+  addSt(fmt(sdT) + " " + unit, "DE teórica σ/√" + n, "accent");
+  addSt(isFinite(obsSkew) ? fmt(obsSkew) : "—", "Asimetría de x̄ (pobl.: " + fmt(popSkew) + ")", isFinite(obsSkew) && Math.abs(obsSkew) < 0.45 ? "ok-st" : "");
 
-  if(a2Sim.deck === "A"){
-    const xMin=188, xMax=212;
-    const x = v => m.l + ((v-xMin)/(xMax-xMin))*iw;
-    const yMax = 0.48;
-    const y = v => m.t + ih - (v/yMax)*ih;
-
-    for(let k=0;k<=4;k++){
-      const yv = (yMax*k)/4;
-      el("line",{x1:m.l,x2:W-m.r,y1:y(yv),y2:y(yv),stroke:"#eceae2"},svg);
-      el("text",{x:m.l-6,y:y(yv)+4,"text-anchor":"end"},svg).textContent = fmt(yv,2);
-    }
-
-    // Histograma simulado n=4 y n=16
-    const drawHist = (arr, binW, fill) => {
-      if(!arr.length) return;
-      for(let lo=xMin; lo<xMax; lo+=binW){
-        const hi = lo+binW;
-        const c = arr.filter(v => v>=lo && v<hi).length;
-        const dens = (c/arr.length)/binW;
-        if(dens > 0) el("rect",{x:x(lo),y:y(Math.min(yMax,dens)),width:Math.max(1,x(hi)-x(lo)),height:Math.max(0,m.t+ih-y(Math.min(yMax,dens))),fill},svg);
-      }
-    };
-    drawHist(a2Sim.meansA4, 0.8, "rgba(201,141,65,0.34)");
-    drawHist(a2Sim.meansA16, 0.5, "rgba(18,111,128,0.36)");
-
-    // Curvas teóricas: población (σ=4), n=4 (σ=2), n=16 (σ=1)
-    const drawCurve = (sd, stroke, width, dash="") => {
-      const pts = [];
-      for(let i=0;i<=200;i++){
-        const xv = xMin + (xMax-xMin)*(i/200);
-        pts.push(x(xv).toFixed(1) + "," + y(normalPdf(xv,200,sd)).toFixed(1));
-      }
-      el("polyline",{points:pts.join(" "),fill:"none",stroke,"stroke-width":width,"stroke-dasharray":dash},svg);
-    };
-    drawCurve(4, "#8a99a8", 1.8, "5 4");
-    drawCurve(2, "#C98D41", 2.2);
-    drawCurve(1, "#126F80", 2.5);
-
-    // Marcas del grupo
-    if(gAct2.a4 !== null){
-      el("circle",{cx:x(gAct2.a4),cy:m.t+ih-6,r:5.5,fill:"#C98D41",stroke:"#fff","stroke-width":1.6},svg);
-    }
-    if(gAct2.a16 !== null){
-      el("circle",{cx:x(gAct2.a16),cy:m.t+ih-18,r:5.5,fill:"#126F80",stroke:"#fff","stroke-width":1.6},svg);
-    }
-
-    el("line",{x1:x(200),x2:x(200),y1:m.t,y2:m.t+ih,stroke:"#2D7A4F","stroke-dasharray":"3 3","stroke-width":1.2},svg);
-    el("line",{x1:m.l,x2:W-m.r,y1:m.t+ih,y2:m.t+ih,stroke:"#516278"},svg);
-    [188,192,196,200,204,208,212].forEach(t => {
-      el("line",{x1:x(t),x2:x(t),y1:m.t+ih,y2:m.t+ih+5,stroke:"#516278"},svg);
-      el("text",{x:x(t),y:m.t+ih+18,"text-anchor":"middle"},svg).textContent = t;
-    });
-    el("text",{x:m.l+iw/2,y:H-5,"text-anchor":"middle",style:"font-weight:600"},svg).textContent = "Promedio muestral x̄ (gramos)";
-
-    $("#a2SimLegend").innerHTML = '<span><i style="background:#8a99a8"></i>Pesos individuales (DE = 4 g)</span><span><i style="background:#C98D41"></i>Promedios n = 4 (DE = 2 g)</span><span><i style="background:#126F80"></i>Promedios n = 16 (DE = 1 g)</span>';
-
-    addSt(a2Sim.meansA4.length, "Muestras simuladas");
-    addSt(a2Sim.meansA4.length ? fmt(mean(a2Sim.meansA4)) + " g" : "—", "Centro simulado (n=4)");
-    addSt(a2Sim.meansA4.length ? fmt(sdSample(a2Sim.meansA4)) + " g" : "2,00 g (teór.)", "DE observada n=4", "gold-st");
-    addSt(a2Sim.meansA16.length ? fmt(sdSample(a2Sim.meansA16)) + " g" : "1,00 g (teór.)", "DE observada n=16", "accent");
-
-    $("#a2SimCaption").innerHTML = '<strong class="cap-tag">Caption · Efecto de n en la dispersión de x̄</strong>Ambas nubes se centran en <b>200 g</b>, pero la nube de <b>n = 16 es exactamente la mitad de ancha</b> que la de n = 4 (DE pasa de 2 g a 1 g), y cuatro veces más angosta que los paquetes individuales (DE = 4 g). Pulsa <b>+25</b> para simular un curso y luego <b>+1000</b> para confirmar la regularidad teórica.';
-  } else {
-    const n = a2Sim.cn;
-    const arr = a2Sim.meansC[n];
-    const xMin = 0, xMax = n === 2 ? 20 : (n === 5 ? 16 : 12);
-    const x = v => m.l + ((v-xMin)/(xMax-xMin))*iw;
-    const sdT = 4.9 / Math.sqrt(n);
-    const binW = n === 2 ? 0.9 : (n === 5 ? 0.55 : (n === 16 ? 0.35 : 0.25));
-    const counts = [];
-    for(let lo=xMin; lo<xMax; lo+=binW){
-      const c = arr.filter(v => v>=lo && v<lo+binW).length;
-      counts.push({ lo, hi:lo+binW, dens: arr.length ? (c/arr.length)/binW : 0 });
-    }
-    const maxD = Math.max(normalPdf(5, 5, sdT), ...counts.map(c=>c.dens), 0.12) * 1.18;
-    const y = v => m.t + ih - (v/maxD)*ih;
-
-    counts.forEach(b => {
-      if(b.dens > 0) el("rect",{x:x(b.lo),y:y(b.dens),width:Math.max(1,x(b.hi)-x(b.lo)),height:Math.max(0,m.t+ih-y(b.dens)),fill:"rgba(201,141,65,0.52)",stroke:"#fff","stroke-width":0.8},svg);
-    });
-    const pts = [];
-    for(let i=0;i<=180;i++){
-      const xv = xMin + (xMax-xMin)*(i/180);
-      pts.push(x(xv).toFixed(1) + "," + y(normalPdf(xv, 4.98, sdT)).toFixed(1));
-    }
-    el("polyline",{points:pts.join(" "),fill:"none",stroke:"#126F80","stroke-width":2.3,"stroke-dasharray":"5 3"},svg);
-    el("line",{x1:x(4.98),x2:x(4.98),y1:m.t,y2:m.t+ih,stroke:"#2D7A4F","stroke-dasharray":"3 3"},svg);
-    el("line",{x1:m.l,x2:W-m.r,y1:m.t+ih,y2:m.t+ih,stroke:"#516278"},svg);
-    for(let t=0; t<=xMax; t+= (xMax>16?4:2)){
-      el("line",{x1:x(t),x2:x(t),y1:m.t+ih,y2:m.t+ih+5,stroke:"#516278"},svg);
-      el("text",{x:x(t),y:m.t+ih+18,"text-anchor":"middle"},svg).textContent = t;
-    }
-    el("text",{x:m.l+iw/2,y:H-5,"text-anchor":"middle",style:"font-weight:600"},svg).textContent = "Promedio muestral de " + n + " tiempos entre detenciones (minutos)";
-
-    const popSkew = skewness(MAZO_C);
-    const obsSkew = arr.length >= 10 ? skewness(arr) : NaN;
-    $("#a2SimLegend").innerHTML = '<span><i style="background:#C98D41"></i>Promedios simulados de tiempos (n = ' + n + ')</span><span><i style="background:#126F80"></i>Aproximación Normal N(5,0 ; ' + fmt(sdT) + ')</span>';
-    addSt(arr.length, "Muestras simuladas (n=" + n + ")");
-    addSt(arr.length ? fmt(mean(arr)) + " min" : "—", "Media observada");
-    addSt(arr.length ? fmt(sdSample(arr)) + " min" : "—", "DE observada (teór. " + fmt(sdT) + ")", "gold-st");
-    addSt(isFinite(obsSkew) ? fmt(obsSkew) : "—", "Asimetría de x̄ (población: " + fmt(popSkew) + ")", isFinite(obsSkew) && Math.abs(obsSkew) < 0.5 ? "ok-st" : "accent");
-
-    $("#a2SimCaption").innerHTML = '<strong class="cap-tag">Caption · Teorema Central del Límite y asimetría</strong>Los tiempos entre detenciones tienen fuerte asimetría (<b>' + fmt(popSkew) + '</b>; una normal tiene 0). Con <b>n = 2</b> o <b>n = 5</b> la nube de promedios sigue claramente sesgada; al pasar a <b>n = 16</b> y <b>n = 40</b> la asimetría cae hacia 0 y la distribución se acerca a la curva normal azul.';
-  }
+  // Caption dinámico (Leyenda de lectura)
+  $("#a2SimCaption").innerHTML = '<strong class="cap-tag">Caption · Cómo leer ambas distribuciones</strong>' +
+    'Arriba ves la <b>población</b> (' + (isA ? 'pesos de paquetes, DE = 4,0 g' : 'tiempos entre detenciones, DE = 4,9 min, asimetría = ' + fmt(popSkew)) + ') y los <b>' + n + ' valores</b> de la última muestra; abajo, cada muestra aporta <b>un promedio x̄</b> al histograma. ' +
+    'La línea gris punteada es la forma de la población y la curva azul es el modelo normal <b>N(' + fmt(mu,1) + '; σ/√' + n + ' = ' + fmt(sdT) + ')</b>. ' +
+    (isA
+      ? 'Mueve el deslizador de <b>n = 4 a n = 16</b> para ver cómo la distribución de x̄ se estrecha exactamente a la mitad manteniendo su centro en 200 g.'
+      : 'Prueba <b>n = 2, 5, 16 y 40</b>: observa cómo la nube de promedios pierde la asimetría de la población y se ajusta a la curva azul (teorema central del límite).');
 }
 
 $$("[data-a2-simdeck]").forEach(b => b.addEventListener("click", () => {
   a2Sim.deck = b.dataset.a2Simdeck;
   $$("[data-a2-simdeck]").forEach(x => x.classList.toggle("active", x === b));
-  $("#a2CSizeWrap").style.display = a2Sim.deck === "C" ? "inline-flex" : "none";
-  renderA2Sim();
+  const prev = a2Sim.means.length;
+  a2Sim.means = []; a2Sim.lastSample = []; a2Sim.lastMean = null;
+  if(prev > 0) addA2Samples(Math.min(1000, prev));
+  else renderA2Sim();
 }));
-$$("[data-a2-cn]").forEach(b => b.addEventListener("click", () => {
-  a2Sim.cn = +b.dataset.a2Cn;
-  $$("[data-a2-cn]").forEach(x => x.classList.toggle("active", x === b));
-  renderA2Sim();
-}));
+$$("[data-a2-n]").forEach(b => b.addEventListener("click", () => setA2N(+b.dataset.a2N, true)));
+$("#a2NSlider").addEventListener("input", e => setA2N(+e.target.value, true));
 $$("[data-a2-add]").forEach(b => b.addEventListener("click", () => addA2Samples(+b.dataset.a2Add)));
 $("#a2SimReset").addEventListener("click", () => {
-  a2Sim.meansA4=[]; a2Sim.meansA16=[]; a2Sim.meansC={2:[],5:[],16:[],40:[]};
+  a2Sim.means=[]; a2Sim.lastSample=[]; a2Sim.lastMean=null;
   renderA2Sim();
+});
+$("#a2SimCopy").addEventListener("click", () => {
+  const isA = a2Sim.deck === "A";
+  const pop = isA ? MAZO_A : MAZO_C;
+  const txt = "[Act. 2 · Simulador x̄] " + (gSel.value || "Grupo") + " · " + (isA ? "Pesos (normal)" : "Tiempos entre detenciones (asimétrica)") +
+    " · n = " + a2Sim.n + " · Muestras = " + a2Sim.means.length +
+    " · Media(x̄) = " + (a2Sim.means.length ? fmt(mean(a2Sim.means)) : "—") +
+    " · DE(x̄) obs = " + (a2Sim.means.length > 1 ? fmt(sdSample(a2Sim.means)) : "—") +
+    " (σ/√n = " + fmt(sdPop(pop)/Math.sqrt(a2Sim.n)) + ")" +
+    " · Asimetría(x̄) = " + (a2Sim.means.length >= 10 ? fmt(skewness(a2Sim.means)) : "—");
+  copyText(txt, null, $("#a2SimCopyMsg"));
 });
 
 /* ==================== 9. ARTEFACTO 3: DIAGNÓSTICO V/F, INTERVALOS Y BAILE ==================== */
@@ -3975,7 +4035,7 @@ if(savedG && Array.from(gSel.options).some(o => o.value === savedG)) gSel.value 
 
 buildZRefTable();
 renderA1();
-renderA2Sim();
+addA2Samples(500);
 renderDiagTable();
 renderCondCases();
 renderGroupCI();
