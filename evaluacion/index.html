@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MDMA 022 · Portal de laboratorios y muros · Evaluación final</title>
+<title>MDMA 022 · Portal de laboratorios y muros (L1 a L11) · Evaluación final</title>
 <style>
   :root {
     --navy: #152A43;
@@ -44,7 +44,7 @@
   }
 
   .wrap {
-    max-inline-size: 1120px;
+    max-inline-size: 1140px;
     margin-inline: auto;
   }
 
@@ -71,7 +71,7 @@
 
   header.hero p {
     margin: 0;
-    max-inline-size: 68ch;
+    max-inline-size: 72ch;
     color: rgba(255, 255, 255, 0.9);
     font-size: 0.98rem;
   }
@@ -96,8 +96,8 @@
   /* Responsive card grid with subgrid row alignment across sibling cards */
   .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+    gap: 1.15rem;
     margin-block-end: 2.25rem;
   }
 
@@ -106,13 +106,13 @@
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    padding: 1.25rem;
+    padding: 1.2rem;
     display: grid;
     grid-row: span 3;
     /* Same-cascade fallback before subgrid */
     grid-template-rows: auto 1fr auto;
     grid-template-rows: subgrid;
-    gap: 0.9rem;
+    gap: 0.85rem;
     container: lab-card / inline-size;
     min-inline-size: 0;
   }
@@ -132,7 +132,7 @@
   }
 
   .badge {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     font-weight: 700;
     padding-block: 0.2rem;
     padding-inline: 0.55rem;
@@ -148,16 +148,16 @@
 
   .card h2 {
     margin: 0;
-    font-size: 1.12rem;
+    font-size: 1.08rem;
     color: var(--navy);
     line-height: 1.3;
   }
 
   .card-body {
     display: grid;
-    gap: 0.65rem;
+    gap: 0.6rem;
     align-content: start;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--ink);
   }
 
@@ -170,7 +170,7 @@
     margin: 0;
     padding-inline-start: 1.15rem;
     display: grid;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
 
   .lab-list li {
@@ -184,7 +184,7 @@
   .card > footer {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
+    gap: 0.5rem;
     align-items: safe center;
     padding-block-start: 0.75rem;
     border-block-start: 1px solid #e7edf2;
@@ -194,12 +194,12 @@
     display: inline-flex;
     align-items: safe center;
     justify-content: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.88rem;
-    padding-block: 0.55rem;
-    padding-inline: 0.9rem;
+    font-size: 0.85rem;
+    padding-block: 0.5rem;
+    padding-inline: 0.85rem;
     border-radius: 9px;
     border: 1px solid transparent;
     transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -262,13 +262,13 @@
   table {
     inline-size: 100%;
     border-collapse: collapse;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
 
   th, td {
     text-align: start;
-    padding-block: 0.65rem;
-    padding-inline: 0.75rem;
+    padding-block: 0.6rem;
+    padding-inline: 0.7rem;
     border-block-end: 1px solid #e5ecf1;
     vertical-align: top;
   }
@@ -344,55 +344,77 @@
   <header class="hero">
     <div class="wrap">
       <div class="kicker">MDMA 022 · Evaluación final integrada · 18 de diciembre de 2026</div>
-      <h1>Del laboratorio al aula: acceso a todos los laboratorios y muros</h1>
-      <p>Desde esta página pueden abrir cualquiera de los tres laboratorios interactivos trabajados durante el semestre (L1 a L7) y sus registros de producciones reales para elaborar la ficha de diseño.</p>
+      <h1>Del laboratorio al aula: acceso a todos los talleres, laboratorios y muros (L1 a L11)</h1>
+      <p>Desde esta página pueden abrir cualquiera de los talleres y laboratorios trabajados durante el semestre (Clases 1 a 8) y sus registros de producciones reales para elaborar la ficha de diseño o el artefacto digital.</p>
     </div>
   </header>
 
   <main class="wrap">
     <section aria-labelledby="labs-heading">
-      <h2 id="labs-heading" class="section-title">Plataformas de laboratorio y muros de respuestas</h2>
-      <p class="section-lead">Todos los laboratorios están activos en línea para verificar datos, simuladores y consignas originales.</p>
+      <h2 id="labs-heading" class="section-title">Bloques de talleres, laboratorios y muros</h2>
+      <p class="section-lead">Todos los materiales, simuladores y registros del semestre están activos en línea en un clic.</p>
 
       <div class="card-grid">
         <article class="card">
           <header>
             <div class="card-meta">
-              <span class="badge">L1</span>
-              <span class="badge date">6 de noviembre</span>
+              <span class="badge">L1 · L2 · L3 · L4</span>
+              <span class="badge date">Clases 1, 2 y 3</span>
             </div>
-            <h2>Variabilidad investigable en comunidad</h2>
+            <h2>Talleres iniciales: variabilidad, texto escolar, pregunta y micro:bit</h2>
           </header>
           <div class="card-body">
-            <p>Caso de asistencia escolar agregada en 12 comunas (85,6 % a 92,2 %). Recorre PPDAC, transnumeración, visión distribucional, falacia ecológica, planos de variabilidad y pregunta investigable.</p>
+            <p>Datos originales, gráficos y consignas de las tres primeras sesiones del curso.</p>
             <ul class="lab-list">
-              <li><strong>L1:</strong> Investigar la variabilidad en comunidad (asistencia escolar en 12 comunas).</li>
+              <li><strong>L1:</strong> ¿Qué conjunto presenta mayor variabilidad? (A, B, C y D).</li>
+              <li><strong>L2:</strong> Navas o Flores: mismo promedio, distinta distribución.</li>
+              <li><strong>L3:</strong> De la observación a la pregunta investigable.</li>
+              <li><strong>L4:</strong> Exploración de datos con micro:bit.</li>
             </ul>
           </div>
           <footer>
-            <a class="btn btn-primary" href="../" target="_blank" rel="noopener">Abrir laboratorio<span class="sr-only"> L1 de variabilidad investigable</span></a>
-            <a class="btn btn-secondary" href="#muro-l1">Ver producciones L1</a>
+            <a class="btn btn-primary" href="./talleres-iniciales.html">Abrir talleres L1–L4</a>
           </footer>
         </article>
 
         <article class="card">
           <header>
             <div class="card-meta">
-              <span class="badge">L2 · L3 · L4</span>
-              <span class="badge date">20 y 27 de noviembre</span>
+              <span class="badge">L5</span>
+              <span class="badge date">Clase 4 · 6 nov.</span>
+            </div>
+            <h2>Variabilidad investigable en comunidad</h2>
+          </header>
+          <div class="card-body">
+            <p>Asistencia escolar agregada en 12 comunas (85,6 % a 92,2 %). Recorre PPDAC, visión distribucional, falacia ecológica, planos de variabilidad y mediación docente.</p>
+            <ul class="lab-list">
+              <li><strong>L5:</strong> Investigar la variabilidad en comunidad (asistencia escolar en 12 comunas).</li>
+            </ul>
+          </div>
+          <footer>
+            <a class="btn btn-primary" href="../" target="_blank" rel="noopener">Abrir laboratorio<span class="sr-only"> L5 de variabilidad investigable</span></a>
+            <a class="btn btn-secondary" href="#muro-l5">Ver producciones L5</a>
+          </footer>
+        </article>
+
+        <article class="card">
+          <header>
+            <div class="card-meta">
+              <span class="badge">L6 · L7 · L8</span>
+              <span class="badge date">Clase 5 · 20 y 27 nov.</span>
             </div>
             <h2>De la incertidumbre al modelo probabilístico</h2>
           </header>
           <div class="card-body">
-            <p>Problema conductor de la feria escolar con 40 % de pronóstico de lluvia, intuiciones con urnas y simulación de frecuencias bajo modelo binomial.</p>
+            <p>Feria escolar con 40 % de pronóstico de lluvia, intuiciones con urnas y simulación de frecuencias bajo modelo binomial.</p>
             <ul class="lab-list">
-              <li><strong>L2:</strong> ¿Qué significa un 40 % de probabilidad de lluvia?</li>
-              <li><strong>L3:</strong> Intuiciones con urnas (proporción vs. cantidad absoluta).</li>
-              <li><strong>L4:</strong> Del fenómeno al modelo: simulación de la lluvia.</li>
+              <li><strong>L6:</strong> ¿Qué significa un 40 % de probabilidad de lluvia?</li>
+              <li><strong>L7:</strong> Intuiciones con urnas (proporción vs. cantidad absoluta).</li>
+              <li><strong>L8:</strong> Del fenómeno al modelo: simulación de la lluvia.</li>
             </ul>
           </div>
           <footer>
-            <a class="btn btn-primary" href="../clase5/" target="_blank" rel="noopener">Abrir laboratorio<span class="sr-only"> L2, L3 y L4 de probabilidad y simulación</span></a>
+            <a class="btn btn-primary" href="../clase5/" target="_blank" rel="noopener">Abrir laboratorio<span class="sr-only"> L6, L7 y L8 de probabilidad y simulación</span></a>
             <a class="btn btn-secondary" href="https://docs.google.com/spreadsheets/d/17yCTwqBlKClfm__BDMFSgT1tsNwfElxsKq--InK4CQ0/edit" target="_blank" rel="noopener">Muro 20 nov.<span class="sr-only"> en Google Sheets</span></a>
           </footer>
         </article>
@@ -400,21 +422,21 @@
         <article class="card">
           <header>
             <div class="card-meta">
-              <span class="badge">L5 · L6 · L7</span>
-              <span class="badge date">4 de diciembre</span>
+              <span class="badge">L9 · L10 · L11</span>
+              <span class="badge date">Clase 8 · 4 dic.</span>
             </div>
             <h2>Inferencia sobre la media y sus condiciones (SIMCE)</h2>
           </header>
           <div class="card-body">
-            <p>Contexto escolar real: puntajes SIMCE de Matemática (μ = 260 pts, σ = 48 pts; descenso μ = 224 pts) contrastados con días de inasistencia semestral (distribución asimétrica).</p>
+            <p>Puntajes SIMCE de Matemática (μ = 260 pts, σ = 48 pts; descenso μ = 224 pts) contrastados con días de inasistencia semestral (asimetría y tamaño muestral n).</p>
             <ul class="lab-list">
-              <li><strong>L5:</strong> Modelo normal y distribución del promedio (Act. 1 y 2).</li>
-              <li><strong>L6:</strong> Intervalos que aciertan y fallan (Act. 3).</li>
-              <li><strong>L7:</strong> ¿Bajó realmente el rendimiento SIMCE? (Act. 4).</li>
+              <li><strong>L9:</strong> Modelo normal y distribución del promedio (Act. 1 y 2).</li>
+              <li><strong>L10:</strong> Intervalos que aciertan y fallan (Act. 3).</li>
+              <li><strong>L11:</strong> ¿Bajó realmente el rendimiento SIMCE? (Act. 4).</li>
             </ul>
           </div>
           <footer>
-            <a class="btn btn-primary" href="../clase8/" target="_blank" rel="noopener">Abrir laboratorio<span class="sr-only"> L5, L6 y L7 de inferencia SIMCE</span></a>
+            <a class="btn btn-primary" href="../clase8/" target="_blank" rel="noopener">Abrir laboratorio<span class="sr-only"> L9, L10 y L11 de inferencia SIMCE</span></a>
             <a class="btn btn-secondary" href="https://docs.google.com/spreadsheets/d/1J_EQtcgeQhf3be8Fdh77XmID85d8xk_ArmNRLzmWUkY/edit" target="_blank" rel="noopener">Muro 4 dic.<span class="sr-only"> en Google Sheets</span></a>
           </footer>
         </article>
@@ -422,79 +444,107 @@
     </section>
 
     <section class="panel" aria-labelledby="mapa-heading">
-      <h2 id="mapa-heading" class="section-title">Mapa de laboratorios sorteables (L1 a L7)</h2>
+      <h2 id="mapa-heading" class="section-title">Mapa completo de laboratorios sorteables (L1 a L11)</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Código</th>
-              <th>Laboratorio</th>
+              <th>Taller / Laboratorio</th>
               <th>Idea central</th>
               <th>Nivel / OA sugerido</th>
-              <th>Enlace</th>
+              <th>Acceso</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><code>L1</code></td>
-              <td>Investigar la variabilidad en comunidad (6 nov.)</td>
-              <td>Visión distribucional, planos de variabilidad, falacia ecológica y pregunta investigable</td>
-              <td>1.º a 3.º medio</td>
-              <td><a href="../" target="_blank" rel="noopener">Abrir Lab 1</a></td>
+              <td>¿Qué conjunto presenta mayor variabilidad? (Clase 1)</td>
+              <td>Variabilidad en datos cuantitativos (rango, DE) y categóricos (VR, índice de Simpson)</td>
+              <td>7.º básico a 3.º medio</td>
+              <td><a href="./talleres-iniciales.html#l1">Abrir L1</a></td>
             </tr>
             <tr>
               <td><code>L2</code></td>
-              <td>¿Qué significa un 40 % de probabilidad de lluvia? (20 nov.)</td>
-              <td>Interpretaciones de la probabilidad y decisión bajo incertidumbre</td>
-              <td>7.º básico a 1.º medio</td>
-              <td><a href="../clase5/" target="_blank" rel="noopener">Abrir Lab 2</a></td>
+              <td>Navas o Flores: mismo promedio, distinta distribución (Clase 2)</td>
+              <td>Comparar distribuciones para decidir; fuentes de variabilidad y alcance de la conclusión</td>
+              <td>3.º medio (FG)</td>
+              <td><a href="./talleres-iniciales.html#l2">Abrir L2</a></td>
             </tr>
             <tr>
               <td><code>L3</code></td>
-              <td>Intuiciones con urnas (20 nov.)</td>
-              <td>Comparación de probabilidades: razonamiento proporcional vs. cantidades absolutas</td>
-              <td>6.º a 8.º básico</td>
-              <td><a href="../clase5/" target="_blank" rel="noopener">Abrir Lab 3</a></td>
+              <td>De la observación a la pregunta investigable (Clase 2–3)</td>
+              <td>Fenómeno, variable, variabilidad y cuantificadores hasta una pregunta respondible con datos</td>
+              <td>1.º básico a 2.º medio</td>
+              <td><a href="./talleres-iniciales.html#l3">Abrir L3</a></td>
             </tr>
             <tr>
               <td><code>L4</code></td>
-              <td>Del fenómeno al modelo: simulación de la lluvia (20 y 27 nov.)</td>
-              <td>Variable aleatoria, modelo, simulación y regularidad de las frecuencias</td>
-              <td>8.º básico a 2.º medio</td>
-              <td><a href="../clase5/" target="_blank" rel="noopener">Abrir Lab 4</a></td>
+              <td>Exploración de datos con micro:bit (Clase 3)</td>
+              <td>Modelización con datos reales: pregunta, sensores, representación y pensamiento computacional</td>
+              <td>7.º básico a 4.º medio</td>
+              <td><a href="./talleres-iniciales.html#l4">Abrir L4</a></td>
             </tr>
             <tr>
               <td><code>L5</code></td>
-              <td>Modelo normal y distribución del promedio · SIMCE (4 dic., Act. 1 y 2)</td>
-              <td>Probabilidad como área; variabilidad de x̄, σ/√n y acercamiento a la normal</td>
-              <td>4.º medio FG OA 2 · PEDI OA 3 y 4</td>
-              <td><a href="../clase8/" target="_blank" rel="noopener">Abrir Lab 5</a></td>
+              <td>Investigar la variabilidad en comunidad (Clase 4 · 6 nov.)</td>
+              <td>Visión distribucional, planos de variabilidad, falacia ecológica y pregunta investigable</td>
+              <td>1.º a 3.º medio</td>
+              <td><a href="../" target="_blank" rel="noopener">Abrir L5</a></td>
             </tr>
             <tr>
               <td><code>L6</code></td>
-              <td>Intervalos que aciertan y fallan · SIMCE (4 dic., Act. 3)</td>
-              <td>Significado de la confianza, cobertura y condiciones (asimetría y tamaño muestral n)</td>
-              <td>3.º–4.º medio PEDI OA 4</td>
-              <td><a href="../clase8/" target="_blank" rel="noopener">Abrir Lab 6</a></td>
+              <td>¿Qué significa un 40 % de probabilidad de lluvia? (20 nov.)</td>
+              <td>Interpretaciones de la probabilidad y decisión bajo incertidumbre</td>
+              <td>7.º básico a 1.º medio</td>
+              <td><a href="../clase5/" target="_blank" rel="noopener">Abrir L6</a></td>
             </tr>
             <tr>
               <td><code>L7</code></td>
+              <td>Intuiciones con urnas (20 nov.)</td>
+              <td>Comparación de probabilidades: razonamiento proporcional frente a cantidades absolutas</td>
+              <td>6.º a 8.º básico</td>
+              <td><a href="../clase5/" target="_blank" rel="noopener">Abrir L7</a></td>
+            </tr>
+            <tr>
+              <td><code>L8</code></td>
+              <td>Del fenómeno al modelo: simulación de la lluvia (20 y 27 nov.)</td>
+              <td>Variable aleatoria, modelo, simulación y regularidad de las frecuencias</td>
+              <td>8.º básico a 2.º medio</td>
+              <td><a href="../clase5/" target="_blank" rel="noopener">Abrir L8</a></td>
+            </tr>
+            <tr>
+              <td><code>L9</code></td>
+              <td>Modelo normal y distribución del promedio · SIMCE (4 dic., Act. 1 y 2)</td>
+              <td>Probabilidad como área; variabilidad de x̄, σ/√n y acercamiento a la normal</td>
+              <td>4.º medio FG OA 2 · PEDI OA 3 y 4</td>
+              <td><a href="../clase8/" target="_blank" rel="noopener">Abrir L9</a></td>
+            </tr>
+            <tr>
+              <td><code>L10</code></td>
+              <td>Intervalos que aciertan y fallan · SIMCE (4 dic., Act. 3)</td>
+              <td>Significado de la confianza, cobertura y condiciones (asimetría y tamaño muestral n)</td>
+              <td>Electivo PEDI (3.º o 4.º medio · OA 4)</td>
+              <td><a href="../clase8/" target="_blank" rel="noopener">Abrir L10</a></td>
+            </tr>
+            <tr>
+              <td><code>L11</code></td>
               <td>¿Bajó realmente el rendimiento SIMCE? (4 dic., Act. 4)</td>
               <td>Prueba de hipótesis, valor p, errores tipo I y II, y efecto de asimetría y n en α y β</td>
-              <td>3.º–4.º medio PEDI OA 4</td>
-              <td><a href="../clase8/" target="_blank" rel="noopener">Abrir Lab 7</a></td>
+              <td>Electivo PEDI (3.º o 4.º medio · OA 4)</td>
+              <td><a href="../clase8/" target="_blank" rel="noopener">Abrir L11</a></td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="panel" id="muro-l1" aria-labelledby="muro-l1-heading">
-      <h2 id="muro-l1-heading" class="section-title">Producciones registradas del Laboratorio L1 (6 de noviembre)</h2>
+    <section class="panel" id="muro-l5" aria-labelledby="muro-l5-heading">
+      <h2 id="muro-l5-heading" class="section-title">Producciones registradas del Laboratorio L5 (6 de noviembre)</h2>
       <p class="section-lead">Respuestas reales anonimizadas tomadas del respaldo de salas de la sesión del 6 de noviembre (Etapa 1 · Explorar el gráfico de asistencia escolar en 12 comunas: 85,6 % a 92,2 %).</p>
 
       <details open>
-        <summary>Mostrar / ocultar las 4 producciones anonimizadas de L1</summary>
+        <summary>Mostrar / ocultar las 4 producciones anonimizadas de L5</summary>
         <div class="prod-grid">
           <div class="prod-item">
             <strong>Producción P1</strong>

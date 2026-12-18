@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDMA 022 · Talleres iniciales (L1 a L4) · Clases 1 a 3</title>
+<style>
+  :root {
+    --navy: #152A43;
+    --teal: #126F80;
+    --teal-dark: #0e5563;
+    --gold: #C98D41;
+    --gold-bg: #fdf6ec;
+    --red: #B00020;
+    --bg: #f5f7f9;
+    --surface: #ffffff;
+    --ink: #1a2938;
+    --muted: #516278;
+    --line: #d6e0e7;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(21, 42, 67, 0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    min-block-size: 100dvb;
+  }
+
+  header.hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1d435a 100%);
+    color: #fff;
+    padding-block: 1.5rem 1.75rem;
+    padding-inline: 1.25rem;
+    border-block-end: 4px solid var(--gold);
+  }
+
+  .wrap {
+    max-inline-size: 1080px;
+    margin-inline: auto;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: safe center;
+    gap: 0.35rem;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding-block: 0.3rem;
+    padding-inline: 0.75rem;
+    border-radius: 999px;
+    margin-block-end: 0.75rem;
+  }
+
+  .back-link:hover,
+  .back-link:focus-visible {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  header.hero h1 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+    line-height: 1.2;
+  }
+
+  header.hero p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    max-inline-size: 68ch;
+  }
+
+  nav.jumpbar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.96);
+    border-block-end: 1px solid var(--line);
+    padding-block: 0.65rem;
+    padding-inline: 1.25rem;
+  }
+
+  .jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: 0.5rem;
+    align-items: safe center;
+  }
+
+  .jump-links a {
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--navy);
+    background: #eef4f7;
+    border: 1px solid #cddbe3;
+    padding-block: 0.35rem;
+    padding-inline: 0.75rem;
+    border-radius: 999px;
+  }
+
+  .jump-links a:hover,
+  .jump-links a:focus-visible {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  main {
+    padding-block: 1.75rem 3rem;
+    padding-inline: 1.25rem;
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  section.taller {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.4rem;
+    scroll-margin-block-start: 4.5rem;
+  }
+
+  .taller-head {
+    display: grid;
+    gap: 0.4rem;
+    padding-block-end: 0.9rem;
+    border-block-end: 1px solid #e6edf2;
+    margin-block-end: 1rem;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    gap: 0.4rem;
+    align-items: safe center;
+  }
+
+  .badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding-block: 0.2rem;
+    padding-inline: 0.55rem;
+    border-radius: 999px;
+    background: #e6f2f4;
+    color: var(--teal-dark);
+  }
+
+  .badge.date {
+    background: var(--gold-bg);
+    color: #825418;
+  }
+
+  .taller h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--navy);
+  }
+
+  .taller h3 {
+    margin-block: 1.1rem 0.45rem;
+    font-size: 1.02rem;
+    color: var(--teal-dark);
+  }
+
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .callout {
+    background: #f2f7f9;
+    border: 1px solid #cde2e7;
+    border-inline-start: 4px solid var(--teal);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    margin-block: 0.85rem;
+    font-size: 0.92rem;
+  }
+
+  .callout.gold {
+    background: var(--gold-bg);
+    border-color: #ecd3ad;
+    border-inline-start-color: var(--gold);
+  }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-block: 0.75rem;
+  }
+
+  .grid4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.9rem;
+    margin-block: 0.75rem;
+  }
+
+  .subcard {
+    background: #fafcfd;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .subcard h4 {
+    margin: 0 0 0.45rem;
+    color: var(--navy);
+    font-size: 0.95rem;
+  }
+
+  .matrix {
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.95rem;
+  }
+
+  .matrix td {
+    border: 1px solid #dce5ec;
+    padding-block: 0.35rem;
+    padding-inline: 0.4rem;
+    background: #fff;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin-block: 0.6rem;
+  }
+
+  table.data {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  table.data th,
+  table.data td {
+    text-align: start;
+    padding-block: 0.5rem;
+    padding-inline: 0.65rem;
+    border-block-end: 1px solid #e5ecf1;
+    vertical-align: top;
+  }
+
+  table.data th {
+    background: #f2f6f9;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  details {
+    margin-block-start: 0.9rem;
+    background: #f8fafb;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.92rem;
+  }
+
+  svg.dotplot {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    max-inline-size: 460px;
+    margin-inline: auto;
+  }
+
+  ol.steps, ul.bullets {
+    margin-block: 0.45rem;
+    padding-inline-start: 1.25rem;
+    display: grid;
+    gap: 0.32rem;
+    font-size: 0.92rem;
+  }
+
+  .source {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-block-start: 0.75rem;
+  }
+
+  footer.page-foot {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.84rem;
+    padding-block: 0.5rem 2rem;
+    padding-inline: 1rem;
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <a class="back-link" href="./">← Volver al portal de evaluación (L1 a L11)</a>
+      <h1>Talleres iniciales del curso (L1 a L4 · Clases 1 a 3)</h1>
+      <p>Datos originales, consignas, representaciones y marcos conceptuales de las sesiones 1, 2 y 3 para elaborar la ficha de diseño y la defensa.</p>
+    </div>
+  </header>
+
+  <nav class="jumpbar" aria-label="Navegación entre talleres iniciales">
+    <div class="wrap jump-links">
+      <a href="#l1">L1 · ¿Qué conjunto varía más?</a>
+      <a href="#l2">L2 · Navas o Flores</a>
+      <a href="#l3">L3 · Pregunta investigable</a>
+      <a href="#l4">L4 · Datos con micro:bit</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- ==================== L1 ==================== -->
+    <section class="taller" id="l1" aria-labelledby="l1-title">
+      <div class="taller-head">
+        <div class="meta-row">
+          <span class="badge">L1</span>
+          <span class="badge date">Clase 1 · Variabilidad, distribución y medición</span>
+          <span class="badge">Nivel sugerido: 7.º básico a 3.º medio</span>
+        </div>
+        <h2 id="l1-title">¿Qué conjunto presenta mayor variabilidad?</h2>
+        <p class="lead">Idea central: variabilidad no es sinónimo de varianza. Distinguir dispersión en datos cuantitativos (rango, media, DE) y heterogeneidad en datos categóricos (razón de variación e índice de Simpson).</p>
+      </div>
+
+      <div class="callout">
+        <strong>Consigna original del taller:</strong> Trabajen con los conjuntos A, B, C y D (20 datos cada uno). (1) Elijan qué conjunto presenta mayor variabilidad y establezcan comparaciones. (2) Justifiquen sin usar inicialmente calculadora. (3) Precisen qué están entendiendo por <em>mayor variabilidad</em> en cada tipo de dato.
+      </div>
+
+      <h3>Datos cuantitativos: conjuntos A y B (n = 20)</h3>
+      <div class="grid2">
+        <div class="subcard">
+          <h4>Conjunto A</h4>
+          <table class="matrix" aria-label="Datos del conjunto A">
+            <tbody>
+              <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>4</td></tr>
+              <tr><td>2</td><td>1</td><td>4</td><td>1</td><td>4</td></tr>
+              <tr><td>3</td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
+              <tr><td>4</td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="subcard">
+          <h4>Conjunto B</h4>
+          <table class="matrix" aria-label="Datos del conjunto B">
+            <tbody>
+              <tr><td>1</td><td>1</td><td>3</td><td>1</td><td>4</td></tr>
+              <tr><td>2</td><td>3</td><td>4</td><td>3</td><td>4</td></tr>
+              <tr><td>3</td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
+              <tr><td>4</td><td>3</td><td>2</td><td>1</td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>Datos categóricos nominales: conjuntos C y D (n = 20)</h3>
+      <div class="grid2">
+        <div class="subcard">
+          <h4>Conjunto C</h4>
+          <table class="matrix" aria-label="Datos del conjunto C">
+            <tbody>
+              <tr><td>&amp;</td><td>%</td><td>$</td><td>@</td><td>@</td></tr>
+              <tr><td>$</td><td>%</td><td>&amp;</td><td>$</td><td>@</td></tr>
+              <tr><td>@</td><td>%</td><td>&amp;</td><td>%</td><td>@</td></tr>
+              <tr><td>%</td><td>$</td><td>%</td><td>&amp;</td><td>$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="subcard">
+          <h4>Conjunto D</h4>
+          <table class="matrix" aria-label="Datos del conjunto D">
+            <tbody>
+              <tr><td>%</td><td>%</td><td>$</td><td>@</td><td>%</td></tr>
+              <tr><td>$</td><td>%</td><td>%</td><td>$</td><td>@</td></tr>
+              <tr><td>@</td><td>%</td><td>%</td><td>%</td><td>%</td></tr>
+              <tr><td>%</td><td>$</td><td>%</td><td>&amp;</td><td>$</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="callout gold">
+        <strong>Problema didáctico trabajado en clase:</strong> Un estudiante responde: <em>«A y B tienen la misma variabilidad porque ambos van de 1 a 4.»</em> ¿Qué conocimiento usa correctamente? ¿Qué deja fuera? ¿Qué pregunta docente lo movería hacia una mirada distribucional?
+      </div>
+
+      <details>
+        <summary>Ver tablas de frecuencias y medidas de referencia (Clase 1)</summary>
+        <div class="grid2">
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Conjunto</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Media</th><th>Rango</th><th>DE pob.</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>A</strong></td><td>8</td><td>5</td><td>3</td><td>4</td><td>2,15</td><td>3</td><td>1,15 (var. 1,33)</td></tr>
+                <tr><td><strong>B</strong></td><td>4</td><td>4</td><td>8</td><td>4</td><td>2,60</td><td>3</td><td>1,02 (var. 1,04)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Conjunto</th><th>%</th><th>$</th><th>@</th><th>&amp;</th><th>VR = 1 − f<sub>moda</sub>/n</th><th>Simpson 1 − Σp<sub>i</sub>²</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>C</strong></td><td>6</td><td>5</td><td>5</td><td>4</td><td>0,70</td><td>0,745</td></tr>
+                <tr><td><strong>D</strong></td><td>11</td><td>5</td><td>3</td><td>1</td><td>0,45</td><td>0,610</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <p class="source">Fuente: Sesión 1 · MDMA 022. Referencias: Garfield &amp; Ben-Zvi (2008); GAISE II (2020); Batanero &amp; Álvarez-Arroyo (2023).</p>
+    </section>
+
+    <!-- ==================== L2 ==================== -->
+    <section class="taller" id="l2" aria-labelledby="l2-title">
+      <div class="taller-head">
+        <div class="meta-row">
+          <span class="badge">L2</span>
+          <span class="badge date">Clase 2 · Variabilidad y texto escolar</span>
+          <span class="badge">Nivel sugerido: 3.º medio (Formación General)</span>
+        </div>
+        <h2 id="l2-title">Navas o Flores: mismo promedio, distinta distribución</h2>
+        <p class="lead">Idea central: el promedio empata la decisión; comparar distribuciones según el propósito deportivo, distinguir fuentes de variabilidad (natural, inducida, muestral) y delimitar qué concluyen y qué no concluyen los datos.</p>
+      </div>
+
+      <div class="callout">
+        <strong>Contexto del texto escolar (Matemática 3.º medio, Unidad 1, Lección 1, p. 15):</strong> Un equipo de fútbol femenino necesita una delantera. En los últimos 10 partidos del campeonato, dos candidatas registraron estas cantidades de goles (ambas suman 12 goles, promedio x̄ = 1,2):
+      </div>
+
+      <div class="table-wrap">
+        <table class="data" aria-label="Goles por partido de Navas y Flores">
+          <thead>
+            <tr><th>Jugadora</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th><th>P7</th><th>P8</th><th>P9</th><th>P10</th><th>Media</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Navas</strong></td><td>1</td><td>0</td><td>3</td><td>0</td><td>4</td><td>1</td><td>0</td><td>0</td><td>0</td><td>3</td><td>1,2</td></tr>
+            <tr><td><strong>Flores</strong></td><td>1</td><td>1</td><td>2</td><td>0</td><td>1</td><td>1</td><td>2</td><td>1</td><td>1</td><td>2</td><td>1,2</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid2">
+        <div class="subcard">
+          <h4>Gráfico de puntos · Navas (0, 0, 0, 0, 0, 1, 1, 3, 3, 4)</h4>
+          <svg class="dotplot" viewBox="0 0 360 150" role="img" aria-label="Gráfico de puntos de Navas: cinco ceros, dos unos, dos tres y un cuatro">
+            <line x1="35" y1="120" x2="335" y2="120" stroke="#516278" stroke-width="1.5"/>
+            <g fill="#516278" font-size="12" text-anchor="middle">
+              <text x="65" y="138">0</text><text x="125" y="138">1</text><text x="185" y="138">2</text><text x="245" y="138">3</text><text x="305" y="138">4</text>
+            </g>
+            <g fill="#126F80">
+              <circle cx="65" cy="108" r="6"/><circle cx="65" cy="92" r="6"/><circle cx="65" cy="76" r="6"/><circle cx="65" cy="60" r="6"/><circle cx="65" cy="44" r="6"/>
+              <circle cx="125" cy="108" r="6"/><circle cx="125" cy="92" r="6"/>
+              <circle cx="245" cy="108" r="6"/><circle cx="245" cy="92" r="6"/>
+              <circle cx="305" cy="108" r="6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="subcard">
+          <h4>Gráfico de puntos · Flores (0, 1, 1, 1, 1, 1, 1, 2, 2, 2)</h4>
+          <svg class="dotplot" viewBox="0 0 360 150" role="img" aria-label="Gráfico de puntos de Flores: un cero, seis unos y tres dos">
+            <line x1="35" y1="120" x2="335" y2="120" stroke="#516278" stroke-width="1.5"/>
+            <g fill="#516278" font-size="12" text-anchor="middle">
+              <text x="65" y="138">0</text><text x="125" y="138">1</text><text x="185" y="138">2</text><text x="245" y="138">3</text><text x="305" y="138">4</text>
+            </g>
+            <g fill="#C98D41">
+              <circle cx="65" cy="108" r="6"/>
+              <circle cx="125" cy="108" r="6"/><circle cx="125" cy="92" r="6"/><circle cx="125" cy="76" r="6"/><circle cx="125" cy="60" r="6"/><circle cx="125" cy="44" r="6"/><circle cx="125" cy="28" r="6"/>
+              <circle cx="185" cy="108" r="6"/><circle cx="185" cy="92" r="6"/><circle cx="185" cy="76" r="6"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <h3>Discusión y criterios de rediseño trabajados en clase</h3>
+      <ol class="steps">
+        <li>Si ambas tienen el mismo promedio, ¿en qué se diferencian? ¿A cuál escogerían para una temporada completa y a cuál si se necesitan pocos partidos de alta producción?</li>
+        <li><strong>Fuentes de variabilidad:</strong> natural (rival, localía, minutos jugados), inducida (criterio de registro, penales, cambios de posición) y muestral (otra ventana de 10 partidos).</li>
+        <li><strong>Alcance de la conclusión:</strong> distinguir entre describir («Navas tiene mayor dispersión»), decidir (depende del objetivo deportivo) y explicar («se debe a rivales más difíciles» no se sostiene sin nuevos datos).</li>
+      </ol>
+
+      <details>
+        <summary>Ver medidas de dispersión y posición de referencia (Clase 2)</summary>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Jugadora</th><th>Media</th><th>Rango</th><th>Varianza pob.</th><th>Desv. est. pob.</th><th>Mediana</th><th>Q1 – Q3</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Navas</strong></td><td>1,2</td><td>4</td><td>2,16</td><td>1,47</td><td>0,5</td><td>0 – 3</td></tr>
+              <tr><td><strong>Flores</strong></td><td>1,2</td><td>2</td><td>0,36</td><td>0,60</td><td>1,0</td><td>1 – 2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="source">Fuente: Sesión 2 · MDMA 022 y Texto del estudiante Matemática 3.º medio MINEDUC. Referencias: Konold &amp; Pollatsek (2002); Garfield &amp; Ben-Zvi (2008); Bargagliotti &amp; Eubanks-Turner (2025).</p>
+    </section>
+
+    <!-- ==================== L3 ==================== -->
+    <section class="taller" id="l3" aria-labelledby="l3-title">
+      <div class="taller-head">
+        <div class="meta-row">
+          <span class="badge">L3</span>
+          <span class="badge date">Clase 2–3 · De la observación a la pregunta investigable</span>
+          <span class="badge">Nivel sugerido: 1.º básico a 2.º medio</span>
+        </div>
+        <h2 id="l3-title">De la observación a la pregunta investigable</h2>
+        <p class="lead">Idea central: guiar el paso desde una afirmación universal o pregunta cotidiana hasta una pregunta estadística investigable que anticipe variabilidad y precise población, variable y tiempo/contexto.</p>
+      </div>
+
+      <h3>Ruta de aprendizaje en seis pasos</h3>
+      <ol class="steps">
+        <li><strong>Fenómeno:</strong> situarse en una realidad concreta y acotada («en el 1.º B, durante el recreo, varios comen frutas»).</li>
+        <li><strong>Variable:</strong> definir qué se mide y de qué tipo es (categórica nominal: fruta favorita; ordinal: grado de gusto; cuantitativa: porciones al día).</li>
+        <li><strong>Variabilidad observable:</strong> registrar datos simples (incluyendo «ninguna» y empates) para ver que «no todos» responden igual.</li>
+        <li><strong>Cuantificadores (universal vs. particular):</strong> basta un contraejemplo («a Juan le gusta el melón») para refutar una afirmación universal («a todos les gusta la sandía»).</li>
+        <li><strong>Evitar generalización apresurada:</strong> la conclusión llega solo hasta donde llegan los datos.</li>
+        <li><strong>Formular la pregunta investigable:</strong> clara, factible, ética y con tres tipos posibles: <em>resumen</em>, <em>comparación</em> o <em>asociación</em>.</li>
+      </ol>
+
+      <div class="grid2">
+        <div class="subcard">
+          <h4>Ejemplo 1 · Educación básica (Fruta favorita en 1.º B, n = 29)</h4>
+          <table class="data" aria-label="Frecuencias de fruta favorita en 1.º B">
+            <thead><tr><th>Fruta</th><th>Frecuencia</th></tr></thead>
+            <tbody>
+              <tr><td>Sandía (moda)</td><td>9</td></tr>
+              <tr><td>Plátano</td><td>7</td></tr>
+              <tr><td>Manzana</td><td>6</td></tr>
+              <tr><td>Melón</td><td>5</td></tr>
+              <tr><td>Ninguna</td><td>2</td></tr>
+            </tbody>
+          </table>
+          <p class="source">Razón de variación: VR = 1 − 9/29 ≈ 0,69. Pregunta: <em>«¿Cuál es la fruta favorita de los estudiantes del 1.º B esta semana?»</em></p>
+        </div>
+        <div class="subcard">
+          <h4>Ejemplo 2 · Educación media (Accidentes y horas sin dormir)</h4>
+          <ul class="bullets">
+            <li><strong>Variable explicativa:</strong> horas sin dormir.</li>
+            <li><strong>Variable respuesta:</strong> probabilidad de accidente grave.</li>
+            <li><strong>Agrupación:</strong> tramo de edad (20–40 y 40–60 años).</li>
+            <li><strong>Universal dudosa:</strong> «A todos les afecta igual la falta de sueño.»</li>
+            <li><strong>Pregunta investigable:</strong> <em>«¿Cómo varía la probabilidad de accidente grave según las horas sin dormir en conductores de 20 a 40 y de 40 a 60 años?»</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <details>
+        <summary>Ver errores frecuentes y rúbrica 0–3 de la pregunta investigable</summary>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>Error frecuente</th><th>Ejemplo</th><th>Corrección</th></tr></thead>
+            <tbody>
+              <tr><td>Generalizar desde un caso</td><td>«A Juan le gusta el melón, a todos les gusta.»</td><td>Reescribir como pregunta sobre el curso.</td></tr>
+              <tr><td>Variable ambigua</td><td>«¿Qué comen los niños?»</td><td>Definir variable y categorías antes de medir.</td></tr>
+              <tr><td>Población difusa</td><td>«¿Cuál es la fruta favorita?»</td><td>Acotar curso, tiempo y contexto.</td></tr>
+              <tr><td>Imposible de medir</td><td>«¿Qué fruta prefieren los niños de Chile?»</td><td>Ajustar a datos que el curso puede recoger.</td></tr>
+              <tr><td>Respuesta única</td><td>«¿Cuántas frutas trajo Ana hoy?»</td><td>Formular una pregunta que anticipe variabilidad.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source">Criterios de evaluación de la pregunta (0 a 3): Población, Variable, Variabilidad, Viabilidad y Ética (voluntariedad y privacidad).</p>
+      </details>
+      <p class="source">Fuente: Presentación Hacia la Pregunta Investigable (Clase 2–3 · MDMA 022). Referencias: Arnold &amp; Franklin (2021); GAISE II (2020); Wild &amp; Pfannkuch (1999).</p>
+    </section>
+
+    <!-- ==================== L4 ==================== -->
+    <section class="taller" id="l4" aria-labelledby="l4-title">
+      <div class="taller-head">
+        <div class="meta-row">
+          <span class="badge">L4</span>
+          <span class="badge date">Clase 3 · Exploración de datos con sensores</span>
+          <span class="badge">Nivel sugerido: 7.º básico a 4.º medio</span>
+        </div>
+        <h2 id="l4-title">Exploración de datos con micro:bit</h2>
+        <p class="lead">Idea central: articular el ciclo investigativo (GAISE II), la modelización matemática (Borromeo Ferri, 2018) y el pensamiento computacional al recolectar y analizar datos reales con sensores programables.</p>
+      </div>
+
+      <div class="callout">
+        <strong>Ejemplo guía del taller:</strong> <em>«¿En qué momento de la clase el ruido de la sala es mayor, y por qué?»</em> — Con micro:bit V2 se programa el micrófono para leer y registrar el nivel de sonido cada 5 segundos con marca de tiempo (en una clase de 90 min: 90 × 60 / 5 = 1080 registros en <code>MY_DATA.HTM</code>).
+      </div>
+
+      <h3>Decisiones que toma el grupo antes de medir</h3>
+      <div class="grid4">
+        <div class="subcard">
+          <h4>1. Pregunta</h4>
+          <p>¿Es investigable? ¿Qué patrón temporal o comparación esperamos encontrar?</p>
+        </div>
+        <div class="subcard">
+          <h4>2. Variable y sensor</h4>
+          <p>Temperatura, luz, sonido, movimiento (acelerómetro) u orientación. ¿En qué unidad o escala?</p>
+        </div>
+        <div class="subcard">
+          <h4>3. Muestreo</h4>
+          <p>¿Cada cuántos segundos medir y durante cuánto tiempo? ¿Qué columnas genera el registro?</p>
+        </div>
+        <div class="subcard">
+          <h4>4. Ubicación y error</h4>
+          <p>¿Dónde ubicar la tarjeta para que el dato sea representativo y distinguir variación del fenómeno vs. ruido de medición (golpes, cercanía)?</p>
+        </div>
+      </div>
+
+      <h3>Integración de los tres marcos del taller</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>Momento</th><th>Ciclo investigativo (GAISE II)</th><th>Modelización</th><th>Pensamiento computacional</th><th>Con micro:bit</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Plantear</strong></td><td>Formular pregunta investigable</td><td>Comprender la situación real</td><td>Descomposición</td><td>¿Qué fenómeno medimos y dónde?</td></tr>
+            <tr><td><strong>Recolectar</strong></td><td>Considerar y recolectar datos</td><td>Simplificar y matematizar</td><td>Abstracción y algoritmos</td><td>Programar intervalo y registrar en MakeCode</td></tr>
+            <tr><td><strong>Analizar</strong></td><td>Representar y buscar patrones</td><td>Trabajar matemáticamente</td><td>Reconocimiento de patrones</td><td>Gráfico de línea en el tiempo vs. histograma</td></tr>
+            <tr><td><strong>Interpretar</strong></td><td>Concluir y evaluar límites</td><td>Interpretar y validar</td><td>Evaluación y depuración</td><td>Contrastar picos con eventos de la clase y posibles errores del sensor</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source">Fuente: Taller Exploración de Datos con Sensores micro:bit (MDMA 022). Referencias: Borromeo Ferri (2018); Fojtík et al. (2023); Gendreau Chakarov et al. (2020); Lee &amp; Hollebrands (2011); GAISE II (2020).</p>
+    </section>
+  </main>
+
+  <footer class="page-foot">
+    MDMA 022 · Metodología de la Enseñanza de los Datos y el Azar · Magíster en Didáctica de la Matemática · UCSC
+  </footer>
+</body>
+</html>
