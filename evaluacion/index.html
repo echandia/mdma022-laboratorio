@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDMA 022 · Portal de laboratorios y muros · Evaluación final</title>
+<style>
+  :root {
+    --navy: #152A43;
+    --teal: #126F80;
+    --teal-dark: #0e5563;
+    --gold: #C98D41;
+    --gold-bg: #fdf6ec;
+    --bg: #f5f7f9;
+    --surface: #ffffff;
+    --ink: #1a2938;
+    --muted: #516278;
+    --line: #d6e0e7;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(21, 42, 67, 0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    min-block-size: 100dvb;
+  }
+
+  header.hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1d435a 100%);
+    color: #fff;
+    padding-block: 2rem 2.25rem;
+    padding-inline: 1.25rem;
+    border-block-end: 4px solid var(--gold);
+  }
+
+  .wrap {
+    max-inline-size: 1120px;
+    margin-inline: auto;
+  }
+
+  .kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    padding-block: 0.25rem;
+    padding-inline: 0.7rem;
+    border-radius: 999px;
+    margin-block-end: 0.75rem;
+  }
+
+  header.hero h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+    line-height: 1.2;
+    font-weight: 800;
+  }
+
+  header.hero p {
+    margin: 0;
+    max-inline-size: 68ch;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.98rem;
+  }
+
+  main {
+    padding-block: 1.75rem 3rem;
+    padding-inline: 1.25rem;
+  }
+
+  .section-title {
+    margin-block: 0 0.35rem;
+    font-size: 1.2rem;
+    color: var(--navy);
+  }
+
+  .section-lead {
+    margin-block: 0 1.25rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  /* Responsive card grid with subgrid row alignment across sibling cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+    margin-block-end: 2.25rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem;
+    display: grid;
+    grid-row: span 3;
+    /* Same-cascade fallback before subgrid */
+    grid-template-rows: auto 1fr auto;
+    grid-template-rows: subgrid;
+    gap: 0.9rem;
+    container: lab-card / inline-size;
+    min-inline-size: 0;
+  }
+
+  .card > header {
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    align-items: safe center;
+    gap: 0.4rem;
+  }
+
+  .badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding-block: 0.2rem;
+    padding-inline: 0.55rem;
+    border-radius: 999px;
+    background: #e6f2f4;
+    color: var(--teal-dark);
+  }
+
+  .badge.date {
+    background: var(--gold-bg);
+    color: #825418;
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 1.12rem;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  .card-body {
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .card-body p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .lab-list {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .lab-list li {
+    color: var(--ink);
+  }
+
+  .lab-list strong {
+    color: var(--navy);
+  }
+
+  .card > footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: safe center;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid #e7edf2;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: safe center;
+    justify-content: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding-block: 0.55rem;
+    padding-inline: 0.9rem;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    background: var(--teal-dark);
+  }
+
+  .btn-secondary {
+    background: #f0f5f7;
+    color: var(--navy);
+    border-color: #c7d7e0;
+  }
+
+  .btn-secondary:hover,
+  .btn-secondary:focus-visible {
+    background: #e2ecf1;
+    border-color: #9fb8c7;
+  }
+
+  .btn:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin-block-start: 0.75rem;
+  }
+
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    text-align: start;
+    padding-block: 0.65rem;
+    padding-inline: 0.75rem;
+    border-block-end: 1px solid #e5ecf1;
+    vertical-align: top;
+  }
+
+  th {
+    background: #f2f6f9;
+    color: var(--navy);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  td code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 700;
+    color: var(--teal-dark);
+    background: #e8f3f5;
+    padding-block: 0.1rem;
+    padding-inline: 0.4rem;
+    border-radius: 6px;
+  }
+
+  details {
+    background: #f8fafb;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding-block: 0.85rem;
+    padding-inline: 1rem;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--navy);
+    list-style-position: inside;
+  }
+
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.85rem;
+    margin-block-start: 0.9rem;
+  }
+
+  .prod-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-inline-start: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 0.8rem 0.9rem;
+    font-size: 0.88rem;
+  }
+
+  .prod-item strong {
+    display: block;
+    color: var(--navy);
+    margin-block-end: 0.25rem;
+  }
+
+  .prod-item p {
+    margin: 0.25rem 0 0;
+  }
+
+  footer.page-foot {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.84rem;
+    padding-block: 0.5rem 2rem;
+    padding-inline: 1rem;
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">MDMA 022 · Evaluación final integrada · 18 de diciembre de 2026</div>
+      <h1>Del laboratorio al aula: acceso a todos los laboratorios y muros</h1>
+      <p>Desde esta página pueden abrir cualquiera de los tres laboratorios interactivos trabajados durante el semestre (L1 a L7) y sus registros de producciones reales para elaborar la ficha de diseño.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="labs-heading">
+      <h2 id="labs-heading" class="section-title">Plataformas de laboratorio y muros de respuestas</h2>
+      <p class="section-lead">Todos los laboratorios están activos en línea para verificar datos, simuladores y consignas originales.</p>
+
+      <div class="card-grid">
+        <article class="card">
+          <header>
+            <div class="card-meta">
+              <span class="badge">L1</span>
+              <span class="badge date">6 de noviembre</span>
+            </div>
+            <h2>Variabilidad investigable en comunidad</h2>
+          </header>
+          <div class="card-body">
+            <p>Caso de asistencia escolar agregada en 12 comunas (85,6 % a 92,2 %). Recorre PPDAC, transnumeración, visión distribucional, falacia ecológica, planos de variabilidad y pregunta investigable.</p>
+            <ul class="lab-list">
+              <li><strong>L1:</strong> Investigar la variabilidad en comunidad (asistencia escolar en 12 comunas).</li>
+            </ul>
+          </div>
+          <footer>
+            <a class="btn btn-primary" href="../" target="_blank" rel="noopener">Abrir laboratorio<span class="sr-only"> L1 de variabilidad investigable</span></a>
+            <a class="btn btn-secondary" href="#muro-l1">Ver producciones L1</a>
+          </footer>
+        </article>
+
+        <article class="card">
+          <header>
+            <div class="card-meta">
+              <span class="badge">L2 · L3 · L4</span>
+              <span class="badge date">20 y 27 de noviembre</span>
+            </div>
+            <h2>De la incertidumbre al modelo probabilístico</h2>
+          </header>
+          <div class="card-body">
+            <p>Problema conductor de la feria escolar con 40 % de pronóstico de lluvia, intuiciones con urnas y simulación de frecuencias bajo modelo binomial.</p>
+            <ul class="lab-list">
+              <li><strong>L2:</strong> ¿Qué significa un 40 % de probabilidad de lluvia?</li>
+              <li><strong>L3:</strong> Intuiciones con urnas (proporción vs. cantidad absoluta).</li>
+              <li><strong>L4:</strong> Del fenómeno al modelo: simulación de la lluvia.</li>
+            </ul>
+          </div>
+          <footer>
+            <a class="btn btn-primary" href="../clase5/" target="_blank" rel="noopener">Abrir laboratorio<span class="sr-only"> L2, L3 y L4 de probabilidad y simulación</span></a>
+            <a class="btn btn-secondary" href="https://docs.google.com/spreadsheets/d/17yCTwqBlKClfm__BDMFSgT1tsNwfElxsKq--InK4CQ0/edit" target="_blank" rel="noopener">Muro 20 nov.<span class="sr-only"> en Google Sheets</span></a>
+          </footer>
+        </article>
+
+        <article class="card">
+          <header>
+            <div class="card-meta">
+              <span class="badge">L5 · L6 · L7</span>
+              <span class="badge date">4 de diciembre</span>
+            </div>
+            <h2>Inferencia sobre la media y sus condiciones (SIMCE)</h2>
+          </header>
+          <div class="card-body">
+            <p>Contexto escolar real: puntajes SIMCE de Matemática (μ = 260 pts, σ = 48 pts; descenso μ = 224 pts) contrastados con días de inasistencia semestral (distribución asimétrica).</p>
+            <ul class="lab-list">
+              <li><strong>L5:</strong> Modelo normal y distribución del promedio (Act. 1 y 2).</li>
+              <li><strong>L6:</strong> Intervalos que aciertan y fallan (Act. 3).</li>
+              <li><strong>L7:</strong> ¿Bajó realmente el rendimiento SIMCE? (Act. 4).</li>
+            </ul>
+          </div>
+          <footer>
+            <a class="btn btn-primary" href="../clase8/" target="_blank" rel="noopener">Abrir laboratorio<span class="sr-only"> L5, L6 y L7 de inferencia SIMCE</span></a>
+            <a class="btn btn-secondary" href="https://docs.google.com/spreadsheets/d/1J_EQtcgeQhf3be8Fdh77XmID85d8xk_ArmNRLzmWUkY/edit" target="_blank" rel="noopener">Muro 4 dic.<span class="sr-only"> en Google Sheets</span></a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="mapa-heading">
+      <h2 id="mapa-heading" class="section-title">Mapa de laboratorios sorteables (L1 a L7)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Laboratorio</th>
+              <th>Idea central</th>
+              <th>Nivel / OA sugerido</th>
+              <th>Enlace</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>L1</code></td>
+              <td>Investigar la variabilidad en comunidad (6 nov.)</td>
+              <td>Visión distribucional, planos de variabilidad, falacia ecológica y pregunta investigable</td>
+              <td>1.º a 3.º medio</td>
+              <td><a href="../" target="_blank" rel="noopener">Abrir Lab 1</a></td>
+            </tr>
+            <tr>
+              <td><code>L2</code></td>
+              <td>¿Qué significa un 40 % de probabilidad de lluvia? (20 nov.)</td>
+              <td>Interpretaciones de la probabilidad y decisión bajo incertidumbre</td>
+              <td>7.º básico a 1.º medio</td>
+              <td><a href="../clase5/" target="_blank" rel="noopener">Abrir Lab 2</a></td>
+            </tr>
+            <tr>
+              <td><code>L3</code></td>
+              <td>Intuiciones con urnas (20 nov.)</td>
+              <td>Comparación de probabilidades: razonamiento proporcional vs. cantidades absolutas</td>
+              <td>6.º a 8.º básico</td>
+              <td><a href="../clase5/" target="_blank" rel="noopener">Abrir Lab 3</a></td>
+            </tr>
+            <tr>
+              <td><code>L4</code></td>
+              <td>Del fenómeno al modelo: simulación de la lluvia (20 y 27 nov.)</td>
+              <td>Variable aleatoria, modelo, simulación y regularidad de las frecuencias</td>
+              <td>8.º básico a 2.º medio</td>
+              <td><a href="../clase5/" target="_blank" rel="noopener">Abrir Lab 4</a></td>
+            </tr>
+            <tr>
+              <td><code>L5</code></td>
+              <td>Modelo normal y distribución del promedio · SIMCE (4 dic., Act. 1 y 2)</td>
+              <td>Probabilidad como área; variabilidad de x̄, σ/√n y acercamiento a la normal</td>
+              <td>4.º medio FG OA 2 · PEDI OA 3 y 4</td>
+              <td><a href="../clase8/" target="_blank" rel="noopener">Abrir Lab 5</a></td>
+            </tr>
+            <tr>
+              <td><code>L6</code></td>
+              <td>Intervalos que aciertan y fallan · SIMCE (4 dic., Act. 3)</td>
+              <td>Significado de la confianza, cobertura y condiciones (asimetría y tamaño muestral n)</td>
+              <td>3.º–4.º medio PEDI OA 4</td>
+              <td><a href="../clase8/" target="_blank" rel="noopener">Abrir Lab 6</a></td>
+            </tr>
+            <tr>
+              <td><code>L7</code></td>
+              <td>¿Bajó realmente el rendimiento SIMCE? (4 dic., Act. 4)</td>
+              <td>Prueba de hipótesis, valor p, errores tipo I y II, y efecto de asimetría y n en α y β</td>
+              <td>3.º–4.º medio PEDI OA 4</td>
+              <td><a href="../clase8/" target="_blank" rel="noopener">Abrir Lab 7</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="muro-l1" aria-labelledby="muro-l1-heading">
+      <h2 id="muro-l1-heading" class="section-title">Producciones registradas del Laboratorio L1 (6 de noviembre)</h2>
+      <p class="section-lead">Respuestas reales anonimizadas tomadas del respaldo de salas de la sesión del 6 de noviembre (Etapa 1 · Explorar el gráfico de asistencia escolar en 12 comunas: 85,6 % a 92,2 %).</p>
+
+      <details open>
+        <summary>Mostrar / ocultar las 4 producciones anonimizadas de L1</summary>
+        <div class="prod-grid">
+          <div class="prod-item">
+            <strong>Producción P1</strong>
+            <p><em>Concentración:</em> «Los valores se concentran entre el 87 % y el 90 %.»</p>
+            <p><em>Amplitud:</em> «La distancia entre el mínimo y el máximo es de 6,6 pp.»</p>
+          </div>
+          <div class="prod-item">
+            <strong>Producción P2</strong>
+            <p><em>Concentración:</em> «La mayoría de los datos se centran en el 86,8 % y el 90,1 %.»</p>
+            <p><em>Amplitud:</em> «La distancia entre el mínimo y el máximo es de 6,6 %.»</p>
+          </div>
+          <div class="prod-item">
+            <strong>Producción P3</strong>
+            <p><em>Concentración:</em> «Los valores se concentran alrededor en el punto F, o sea el 88,4 % de asistencia. Otra manera de observarlo es decir que se centran entre B y K, o sea entre el 86,8 % y 90,1 %.»</p>
+            <p><em>Amplitud:</em> «La distancia entre el mínimo y el máximo es de 6,6.»</p>
+          </div>
+          <div class="prod-item">
+            <strong>Producción P4</strong>
+            <p><em>Concentración:</em> «Mediana: la mediana observable es aproximadamente 88,5 %.»</p>
+            <p><em>Amplitud:</em> «Mínimo entre 85 % y 86 %, máximo entre 92 % y 93 %.»</p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="page-foot">
+    MDMA 022 · Metodología de la Enseñanza de los Datos y el Azar · Magíster en Didáctica de la Matemática · UCSC
+  </footer>
+</body>
+</html>
